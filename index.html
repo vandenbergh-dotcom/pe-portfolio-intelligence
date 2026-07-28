@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Intelligence · Waimakers</title>
+<meta name="description" content="Portfolio Intelligence is the cockpit for private equity investment teams. It reads every monthly report, board pack and management call across the portfolio, surfaces what needs attention, and links every number back to its source document.">
+<meta name="author" content="Waimakers">
+<meta name="theme-color" content="#f8f5f0">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Waimakers">
+<meta property="og:title" content="Portfolio Intelligence · Waimakers">
+<meta property="og:description" content="Read the whole portfolio before the board meeting. Every report, board pack and management call, turned into a live cockpit where every number is traceable to its source.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Portfolio Intelligence · Waimakers">
+<meta name="twitter:description" content="The cockpit for private equity investment teams. Every number traceable to its source document.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1628'/%3E%3Cpath d='M2.5 24.5 L10.5 11 L15 17.5 L20.5 7.5 L29.5 24.5 Z' fill='%23ff6635'/%3E%3Cpath d='M2.5 27.5 H29.5' stroke='%23ffa67e' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="shell header-inner">
+    <a class="lockup" href="#top" aria-label="Waimakers Portfolio Intelligence, back to top">
+      <span class="wordmark">Waimakers</span>
+      <span class="lockup-divider" aria-hidden="true"></span>
+      <span class="lockup-product">Portfolio<br>Intelligence</span>
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+      <span aria-hidden="true"></span>
+      <span class="visually-hidden">Menu</span>
+    </button>
+
+    <nav class="site-nav" id="siteNav" aria-label="Primary">
+      <ul>
+        <li><a href="#what">What it does</a></li>
+        <li><a href="#demo">See it in action</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="nav-cta"><a class="btn btn--sm" href="https://calendly.com/hidde-waimakers/30min" target="_blank" rel="noopener">Schedule Free Call</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn--sm" href="https://calendly.com/hidde-waimakers/30min" target="_blank" rel="noopener">
+        Schedule Free Call
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============================ HERO ============================ -->
+<section class="hero">
+  <div class="contour-bg" aria-hidden="true"></div>
+  <div class="glow glow--warm" aria-hidden="true"></div>
+  <div class="glow glow--teal" aria-hidden="true"></div>
+
+  <div class="shell hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">AI Transformation Boutique &middot; Amsterdam</span>
+      <h1 class="h-xl">
+        <span class="line">Read the whole</span>
+        <span class="line">portfolio <em>before</em></span>
+        <span class="line">the board meeting.</span>
+      </h1>
+      <p class="lede lede--wide">
+        Portfolio Intelligence is the cockpit for private equity investment teams. It reads every
+        monthly report, board pack and management call across your portfolio, shows what moved and
+        what is at risk, and lets you click any number straight through to the document it came from.
+      </p>
+
+      <div class="btn-row hero-cta">
+        <a class="btn" href="https://calendly.com/hidde-waimakers/30min" target="_blank" rel="noopener">
+          Schedule Free Call
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="btn btn--ghost" href="#demo">See the cockpit</a>
+      </div>
+
+      <div class="hero-proof">
+        <p class="claim">
+          Reading the monthly board pack:
+          <span class="from">about 3 hours</span>
+          <span class="to"><span class="to-arrow" aria-hidden="true">&rarr;</span> about 15 minutes</span>
+        </p>
+        <p class="claim-label">Same pack. Same numbers. Every claim cited.</p>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="ridge-card">
+        <svg viewBox="0 0 500 410" role="img" aria-label="Abstract illustration of a mountain range at golden hour with a route drawn across the ridgelines">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#122344"/>
+              <stop offset="60%" stop-color="#0b1729"/>
+              <stop offset="100%" stop-color="#080f1c"/>
+            </linearGradient>
+            <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff9a63" stop-opacity="0.95"/>
+              <stop offset="55%" stop-color="#ff6635" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ff6635" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#24405f"/>
+              <stop offset="100%" stop-color="#16273f"/>
+            </linearGradient>
+            <linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#14243d"/>
+              <stop offset="100%" stop-color="#0d182a"/>
+            </linearGradient>
+          </defs>
+
+          <rect width="500" height="410" fill="url(#sky)"/>
+          <circle cx="342" cy="146" r="118" fill="url(#sun)"/>
+          <circle cx="342" cy="146" r="30" fill="#ffb184" opacity="0.85"/>
+
+          <g stroke="#ffa67e" stroke-opacity="0.16" fill="none" stroke-width="1">
+            <path d="M0 96 C 120 78, 250 108, 500 74"/>
+            <path d="M0 124 C 140 104, 260 134, 500 100"/>
+            <path d="M0 152 C 130 132, 270 160, 500 126"/>
+          </g>
+
+          <path d="M0 252 L86 168 L134 208 L196 140 L268 214 L318 178 L392 236 L446 198 L500 240 L500 410 L0 410 Z" fill="url(#ridgeFar)"/>
+          <path d="M0 300 L74 232 L142 276 L214 206 L286 268 L352 226 L420 284 L500 236 L500 410 L0 410 Z" fill="url(#ridgeMid)"/>
+          <path d="M0 356 L96 288 L168 332 L246 272 L330 330 L410 292 L500 338 L500 410 L0 410 Z" fill="#0a1628"/>
+
+          <g stroke="#ffffff" stroke-opacity="0.07" fill="none" stroke-width="1">
+            <path d="M0 322 L96 308 L168 350 L246 296 L330 348 L410 312 L500 356"/>
+            <path d="M0 344 L96 330 L168 370 L246 320 L330 368 L410 334 L500 376"/>
+          </g>
+
+          <path d="M40 372 C 120 352, 150 300, 214 272 C 276 246, 300 236, 352 226"
+                fill="none" stroke="#ff6635" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round" opacity="0.9"/>
+          <circle cx="214" cy="272" r="4.5" fill="#ff6635"/>
+          <circle cx="352" cy="226" r="6" fill="#ff6635"/>
+          <circle cx="352" cy="226" r="12" fill="none" stroke="#ff6635" stroke-opacity="0.4" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <div class="hero-chip hero-chip--a">
+        <span class="chip-label">EBITDA LTM</span>
+        <span class="chip-value">&euro;41.2m</span>
+        <span class="chip-note"><i class="cite-dot" aria-hidden="true"></i> 3 sources cited</span>
+      </div>
+      <div class="hero-chip hero-chip--b">
+        <span class="chip-label">Signals this month</span>
+        <span class="chip-value">7</span>
+        <span class="chip-note">Across 8 companies</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="ridge-divider" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d="M0 74 L180 44 L288 66 L432 26 L560 60 L700 22 L864 62 L1010 34 L1160 68 L1290 40 L1440 70"
+        fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M0 88 L180 60 L288 82 L432 44 L560 76 L700 40 L864 78 L1010 52 L1160 84 L1290 58 L1440 86"
+        fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"/>
+</svg>
+
+<!-- ============================ PROBLEM ============================ -->
+<section class="section problem" id="problem">
+  <div class="contour-bg" aria-hidden="true"></div>
+  <div class="shell problem-grid">
+    <div class="reveal">
+      <span class="eyebrow">The problem</span>
+      <h2 class="h-lg">Reporting arrives faster than anyone can read it.</h2>
+      <p class="lede">
+        Ten portfolio companies produce well over a hundred monthly reports a year, plus board packs,
+        minutes, management calls and ad hoc spreadsheets. The investment team reads what it can, in
+        the days before each board meeting.
+      </p>
+      <p class="problem-quote">
+        The scarce resource is not data. <span>It is attention.</span>
+      </p>
+    </div>
+
+    <div class="pain-list">
+      <article class="pain reveal" style="--d:60ms">
+        <span class="idx">01</span>
+        <div>
+          <h3>The pack lands Friday, the board sits Tuesday</h3>
+          <p>Ninety pages per company, read at speed, with the interesting detail buried on page forty seven.</p>
+        </div>
+      </article>
+      <article class="pain reveal" style="--d:120ms">
+        <span class="idx">02</span>
+        <div>
+          <h3>Monitoring looks backwards</h3>
+          <p>By the time a KPI surfaces in the quarterly review, the quarter that caused it is already closed.</p>
+        </div>
+      </article>
+      <article class="pain reveal" style="--d:180ms">
+        <span class="idx">03</span>
+        <div>
+          <h3>Answers arrive after the meeting</h3>
+          <p>Someone asks why DSO moved eleven days. The answer takes a week, three emails and a rebuilt spreadsheet.</p>
+        </div>
+      </article>
+      <article class="pain reveal" style="--d:240ms">
+        <span class="idx">04</span>
+        <div>
+          <h3>Context lives in one person's head</h3>
+          <p>When a deal partner moves on, two years of understanding about that company moves with them.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ WHAT IT DOES ============================ -->
+<section class="section" id="what">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow">What it does</span>
+      <h2 class="h-lg">One cockpit for the whole portfolio.</h2>
+      <p class="lede lede--wide">
+        Fourteen capabilities, built around a single rule: nothing appears on screen without a source
+        behind it. Read the portfolio in thirty seconds, then go as deep as the question requires.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+
+      <article class="f-card reveal">
+        <span class="f-num">01</span>
+        <h3>Portfolio cockpit</h3>
+        <p>A tile per company with a red, amber or green status and the one line that explains it, above a portfolio level KPI strip.</p>
+        <ul class="f-list">
+          <li><b>Status per company</b>, refreshed every reporting cycle</li>
+          <li><b>KPI strip</b>: revenue, EBITDA, net debt, budget coverage</li>
+          <li><b>Growth versus margin quadrant</b> across the fund</li>
+          <li><b>Concentration and leverage</b> risk views</li>
+        </ul>
+      </article>
+
+      <article class="f-card reveal" style="--d:70ms">
+        <span class="f-num">02</span>
+        <h3>Signals, not summaries</h3>
+        <p>The system reads every report and every meeting, then tells you what it noticed. You do not have to ask the right question first.</p>
+        <ul class="f-list">
+          <li><b>Monthly AI signals</b> per company, ranked by materiality</li>
+          <li><b>News radar</b> tying outside events to known concerns</li>
+          <li><b>Impact tags</b>: revenue, cost, cash, people</li>
+          <li>Every signal carries the passage it came from</li>
+        </ul>
+      </article>
+
+      <article class="f-card reveal" style="--d:140ms">
+        <span class="f-num">03</span>
+        <h3>Company deep dives</h3>
+        <p>Revenue versus budget, margin, EBITDA, DSO and utilisation as clickable trends, with the month behind any point one click away.</p>
+        <ul class="f-list">
+          <li><b>6 and 18 month</b> toggle on every chart</li>
+          <li><b>Month drill-down</b> with the variance explained</li>
+          <li>Operational KPIs alongside the financials</li>
+          <li>Comparison against the rest of the portfolio</li>
+        </ul>
+      </article>
+
+      <article class="f-card f-card--trust reveal" style="--d:40ms">
+        <span class="f-num">04 &middot; the trust mechanic</span>
+        <h3>Number lineage</h3>
+        <p>Every figure opens "where this number comes from" and cites the exact source document. If the source cannot be shown, the number is not shown.</p>
+        <ul class="f-list">
+          <li><b>Document, page and passage</b> behind every claim</li>
+          <li><b>Conflicting sources flagged</b>, never quietly averaged</li>
+          <li>Manual corrections logged with who changed what, and why</li>
+        </ul>
+        <div class="cite-demo">
+          <div class="cite-head"><span aria-hidden="true">&#9679;</span> Where this number comes from</div>
+          EBITDA June, illustrative figure &euro;3.1m &middot; Monthly Report June 2026, page 4, trading summary table &middot; ingested 6 July, no manual edits.
+        </div>
+      </article>
+
+      <article class="f-card reveal" style="--d:110ms">
+        <span class="f-num">05</span>
+        <h3>Forward look</h3>
+        <p>Full year budget against the latest estimate, an EBITDA bridge that explains the gap, and scenario blocks for the things that actually move the plan.</p>
+        <ul class="f-list">
+          <li><b>Budget versus latest estimate</b>, updated each cycle</li>
+          <li><b>EBITDA bridge</b>: price, volume, mix, cost</li>
+          <li><b>Scenarios</b>: energy contracts, 13 week liquidity, pipeline coverage</li>
+        </ul>
+      </article>
+
+      <article class="f-card reveal" style="--d:180ms">
+        <span class="f-num">06</span>
+        <h3>Board preparation</h3>
+        <p>Walk in with the five questions that matter and the list of what management promised at the last meeting.</p>
+        <ul class="f-list">
+          <li><b>Board Challenger</b>: five sharp questions in one click</li>
+          <li><b>Commitments tracker</b>: promised versus delivered</li>
+          <li><b>90 second audio briefing</b> per company, for the drive over</li>
+        </ul>
+      </article>
+
+      <article class="f-card reveal" style="--d:60ms">
+        <span class="f-num">07</span>
+        <h3>Everything on the record</h3>
+        <p>The document room holds every report, transcript and set of minutes, summarised and searchable. Ask a question in plain language, get a cited answer.</p>
+        <ul class="f-list">
+          <li><b>AI summary per document</b>: key points, what stands out</li>
+          <li><b>Ask the data</b>, per company or across the whole portfolio</li>
+          <li>Every answer footnoted back to its source</li>
+        </ul>
+      </article>
+
+      <article class="f-card reveal" style="--d:130ms">
+        <span class="f-num">08</span>
+        <h3>Reporting and connections</h3>
+        <p>The monthly investor report as a Word document in one click, on top of read only connections to the systems your companies already run.</p>
+        <ul class="f-list">
+          <li><b>Investor report generator</b>, numbers reconciled to source</li>
+          <li><b>Read only connectors</b>: ERP, CRM, document libraries, board portals, meeting transcription, bank feeds</li>
+          <li><b>Connector console</b> with sync status per company</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MOCKUP ============================ -->
+<section class="section band-dark demo-band" id="demo">
+  <div class="contour-bg" aria-hidden="true"></div>
+  <div class="glow glow--warm" aria-hidden="true"></div>
+
+  <div class="shell">
+    <div class="section-head section-head--wide reveal">
+      <span class="eyebrow eyebrow--onDark">See it in action</span>
+      <h2 class="h-lg">The cockpit, for a fund that does not exist.</h2>
+      <p class="lede lede--wide">
+        Below is a working sketch of Portfolio Intelligence as it would look for Alderhorn Capital
+        Partners, an invented mid-market fund with eight invented portfolio companies. Select a
+        company, switch the range, and click any figure marked with a dot to see where it came from.
+      </p>
+      <p class="demo-hint"><i class="dot" aria-hidden="true"></i> Click the dotted figures and the chart bars</p>
+    </div>
+
+    <div class="app-frame reveal">
+      <div class="app-chrome" aria-hidden="true">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="url">alderhorn.portfolio-intelligence.example</div>
+      </div>
+
+      <div class="app" id="app">
+        <div class="app-bar">
+          <span class="app-firm">Alderhorn</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="app-product">Portfolio Intelligence</span>
+          <span class="demo-badge"><i class="pulse" aria-hidden="true"></i> Illustrative demo &middot; fictional data</span>
+        </div>
+
+        <div class="app-body">
+
+          <!-- Portfolio KPI strip -->
+          <div class="kpi-strip">
+            <div class="kpi">
+              <span class="k-label">Portfolio revenue LTM</span>
+              <span class="k-value">
+                <button type="button" class="cited" data-cite="portfolio-revenue" aria-expanded="false" aria-haspopup="dialog">&euro;522.4m</button>
+                <span class="k-delta up">+8.9%</span>
+              </span>
+            </div>
+            <div class="kpi">
+              <span class="k-label">EBITDA LTM</span>
+              <span class="k-value">&euro;41.2m <span class="k-delta up">+5.1%</span></span>
+            </div>
+            <div class="kpi">
+              <span class="k-label">On plan</span>
+              <span class="k-value">5 <span class="k-delta">of 8 companies</span></span>
+            </div>
+            <div class="kpi">
+              <span class="k-label">Signals this month</span>
+              <span class="k-value">7 <span class="k-delta down">2 new</span></span>
+            </div>
+          </div>
+
+          <div class="app-cols">
+
+            <!-- Company tiles -->
+            <section class="panel" aria-labelledby="tilesHead">
+              <div class="panel-head">
+                <h3 id="tilesHead">Portfolio companies</h3>
+                <span class="meta">Fund III &middot; June 2026 cycle</span>
+              </div>
+              <div class="tiles" id="tiles" role="group" aria-label="Select a portfolio company">
+                <button type="button" class="tile" data-co="verdantia" aria-pressed="true">
+                  <span class="t-top"><i class="rag a" aria-hidden="true"></i><span class="t-name">Verdantia Foods</span></span>
+                  <span class="t-sector">Food processing</span>
+                  <span class="t-status">June revenue 4% under budget, price rises now land in August.</span>
+                </button>
+                <button type="button" class="tile" data-co="lumenpath" aria-pressed="false">
+                  <span class="t-top"><i class="rag g" aria-hidden="true"></i><span class="t-name">Lumenpath Software</span></span>
+                  <span class="t-sector">B2B software</span>
+                  <span class="t-status">ARR ahead of plan, net retention steady at 108%.</span>
+                </button>
+                <button type="button" class="tile" data-co="tarnwood" aria-pressed="false">
+                  <span class="t-top"><i class="rag r" aria-hidden="true"></i><span class="t-name">Tarnwood Logistics</span></span>
+                  <span class="t-sector">Transport and warehousing</span>
+                  <span class="t-status">Fuel surcharge recovery down for a third month, margin below covenant headroom.</span>
+                </button>
+                <button type="button" class="tile" data-co="halcyon" aria-pressed="false">
+                  <span class="t-top"><i class="rag g" aria-hidden="true"></i><span class="t-name">Halcyon Dental Group</span></span>
+                  <span class="t-sector">Healthcare services</span>
+                  <span class="t-status">Two clinics integrated ahead of schedule, utilisation near capacity.</span>
+                </button>
+                <button type="button" class="tile" data-co="fenwick" aria-pressed="false">
+                  <span class="t-top"><i class="rag a" aria-hidden="true"></i><span class="t-name">Fenwick Coatings</span></span>
+                  <span class="t-sector">Industrial coatings</span>
+                  <span class="t-status">Order book solid, two large customers now 60 days past terms.</span>
+                </button>
+                <button type="button" class="tile" data-co="nordlys" aria-pressed="false">
+                  <span class="t-top"><i class="rag g" aria-hidden="true"></i><span class="t-name">Nordlys Packaging</span></span>
+                  <span class="t-sector">Packaging</span>
+                  <span class="t-status">Volume flat, margin up 140bps on the new line.</span>
+                </button>
+                <button type="button" class="tile" data-co="brakstad" aria-pressed="false">
+                  <span class="t-top"><i class="rag g" aria-hidden="true"></i><span class="t-name">Brakstad Marine</span></span>
+                  <span class="t-sector">Marine services</span>
+                  <span class="t-status">Dry dock slots sold out to Q1, day rates up 6%.</span>
+                </button>
+                <button type="button" class="tile" data-co="sablefield" aria-pressed="false">
+                  <span class="t-top"><i class="rag a" aria-hidden="true"></i><span class="t-name">Sablefield Energy</span></span>
+                  <span class="t-sector">Energy services</span>
+                  <span class="t-status">Two of three supply contracts expire before March, no hedge disclosed.</span>
+                </button>
+                <div class="tile-filler" aria-hidden="true"></div>
+              </div>
+            </section>
+
+            <!-- AI signals -->
+            <section class="panel signals" aria-labelledby="signalsHead">
+              <div class="panel-head">
+                <svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>
+                  <path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>
+                </svg>
+                <h3 id="signalsHead">AI signals this month</h3>
+                <span class="meta">7 total</span>
+              </div>
+              <ul class="signal-list">
+                <li>
+                  <span class="s-co">Tarnwood Logistics</span>
+                  <span class="s-text">Fuel surcharge recovery fell to 61% of the cost increase in June, the third consecutive monthly decline.</span>
+                  <span class="s-src">Management call, 9 July 2026, 14:22</span>
+                </li>
+                <li>
+                  <span class="s-co">Verdantia Foods</span>
+                  <span class="s-text">Price increases promised for June are scheduled for August in this pack, with no revised margin bridge attached.</span>
+                  <span class="s-src">Monthly Report June 2026, page 7</span>
+                </li>
+                <li>
+                  <span class="s-co">Sablefield Energy</span>
+                  <span class="s-text">Two of three supply contracts expire before March. Hedging has not been mentioned since the April board.</span>
+                  <span class="s-src">Board minutes, 12 May 2026</span>
+                </li>
+                <li>
+                  <span class="s-co">Halcyon Dental Group</span>
+                  <span class="s-text">Chair utilisation is above 88% in five of six clinics, a capacity constraint ahead of the Q3 plan.</span>
+                  <span class="s-src">Operations pack June 2026, page 3</span>
+                </li>
+              </ul>
+            </section>
+          </div>
+
+          <!-- Company deep dive -->
+          <section class="panel" aria-labelledby="ddName" id="deepDive">
+            <div class="dd-head">
+              <i class="rag a" id="ddRag" aria-hidden="true"></i>
+              <span class="dd-name" id="ddName">Verdantia Foods</span>
+              <span class="dd-tag" id="ddTag">Food processing</span>
+              <div class="range-toggle" role="group" aria-label="Chart range">
+                <button type="button" data-range="6" aria-pressed="true">6m</button>
+                <button type="button" data-range="18" aria-pressed="false">18m</button>
+              </div>
+            </div>
+
+            <div class="dd-metrics" id="ddMetrics">
+              <div class="dd-metric">
+                <span class="m-label">Revenue YTD</span>
+                <span class="m-value">
+                  <button type="button" class="cited" data-cite="company-revenue" aria-expanded="false" aria-haspopup="dialog">&euro;48.6m</button>
+                </span>
+                <span class="m-note">+6.2% versus last year</span>
+              </div>
+              <div class="dd-metric">
+                <span class="m-label">EBITDA margin</span>
+                <span class="m-value">11.4%</span>
+                <span class="m-note">80bps below budget</span>
+              </div>
+              <div class="dd-metric">
+                <span class="m-label">DSO</span>
+                <span class="m-value">52 days</span>
+                <span class="m-note">7 days above plan</span>
+              </div>
+              <div class="dd-metric">
+                <span class="m-label">FY latest estimate</span>
+                <span class="m-value">&euro;101.5m</span>
+                <span class="m-note">Budget &euro;104.0m</span>
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <figure style="margin:0">
+                <figcaption class="visually-hidden" id="chartCaption">Monthly revenue against budget, fictional data</figcaption>
+                <div id="chartHost"></div>
+              </figure>
+            </div>
+            <div class="chart-legend">
+              <span><i class="rev" aria-hidden="true"></i> Revenue</span>
+              <span><i class="miss" aria-hidden="true"></i> Below budget</span>
+              <span><i class="bud" aria-hidden="true"></i> Budget</span>
+              <span class="muted" id="chartRangeLabel">Last 6 months, &euro;m</span>
+            </div>
+
+            <div class="challenger">
+              <div class="c-head">
+                <span aria-hidden="true">&#9670;</span> Board Challenger &middot; five questions for the next board
+              </div>
+              <ol id="challengerList">
+                <li>Price increases were committed for June and now land in August. What changed, and what does the delay cost in full year margin?</li>
+                <li>DSO moved from 45 to 52 days in two months. Which customers, and what is the collection plan?</li>
+                <li>The latest estimate holds full year EBITDA flat while the first half is 0.9m behind. Where does the recovery come from?</li>
+                <li>Energy is contracted only to March. What is the exposure at current forward prices?</li>
+                <li>Two production lines ran below 70% in June. Is that demand or downtime?</li>
+              </ol>
+            </div>
+          </section>
+
+          <div class="ask-bar">
+            <span aria-hidden="true">&#9906;</span>
+            <span id="askText">Ask across the portfolio: which companies are behind on working capital?</span>
+            <span class="caret" aria-hidden="true"></span>
+            <span class="ask-key">Every answer cited</span>
+          </div>
+        </div>
+
+        <!-- Citation popover -->
+        <div class="cite-pop" id="citePop" role="dialog" aria-modal="false" aria-label="Where this number comes from" hidden></div>
+      </div>
+    </div>
+
+    <p class="demo-caption">
+      Alderhorn Capital Partners and every company, figure and document shown here are fictional,
+      generated for demonstration. Any resemblance to an existing fund or business is unintended.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ HOW IT WORKS ============================ -->
+<section class="section" id="how">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2 class="h-lg">Read only in. Nothing written back.</h2>
+      <p class="lede lede--wide">
+        Portfolio Intelligence connects to the systems your companies already run, reads what they
+        produce, and writes nothing back. The flow runs in one direction, and every step is scoped
+        and logged.
+      </p>
+    </div>
+
+    <div class="diagram reveal">
+      <div class="contour-bg" aria-hidden="true"></div>
+      <div class="diagram-inner">
+
+        <h3 class="diagram-title">Architecture</h3>
+        <ol class="flow">
+          <li class="flow-step">
+            <span class="step-n">01</span>
+            <h3>Source systems</h3>
+            <p>ERP, CRM, document libraries, board portals, meeting transcription, bank feeds.</p>
+          </li>
+          <li class="flow-step">
+            <span class="step-n">02</span>
+            <h3>Read only connectors</h3>
+            <p>Scoped per company, revocable in a click. Write access is never requested.</p>
+          </li>
+          <li class="flow-step">
+            <span class="step-n">03</span>
+            <h3>Governed data layer</h3>
+            <p>Documents and figures held per company in the EU, with access rules that mirror your deal teams.</p>
+          </li>
+          <li class="flow-step">
+            <span class="step-n">04</span>
+            <h3>AI analysis</h3>
+            <p>Extraction, reconciliation and signal detection, with the source passage attached to every output.</p>
+          </li>
+          <li class="flow-step flow-step--terminal">
+            <span class="step-n">05</span>
+            <h3>The cockpit</h3>
+            <p>What the investment team actually looks at, on a laptop or a phone in the car.</p>
+          </li>
+        </ol>
+
+        <p class="flow-note"><i class="dot" aria-hidden="true"></i> One direction only. No write-back to any source system.</p>
+
+        <h3 class="diagram-title diagram-title--spaced">The monthly cycle</h3>
+        <ol class="cycle">
+          <li>Numbers refresh at the companies</li>
+          <li>Ingest and reconcile</li>
+          <li>Board context added: minutes, transcripts</li>
+          <li>AI insights generated</li>
+          <li>Board Challenger prepared</li>
+          <li>Cockpit updated</li>
+          <li>Board meeting</li>
+        </ol>
+
+        <div class="trust-callout">
+          <div>
+            <h3>Every number carries its source.</h3>
+            <p>
+              The cockpit will not show a figure it cannot trace. Click any number and it opens the
+              document, the page and the passage it was read from, with the time it was ingested and
+              any correction that was made since.
+            </p>
+            <p>
+              A partner who does not trust the number will not use the tool. Citation is not a
+              feature here, it is the foundation.
+            </p>
+          </div>
+          <div class="lineage-demo" aria-hidden="true">
+            <div class="ld-top">
+              <span class="ld-value">&euro;3.14m</span>
+              <span class="ld-label">EBITDA &middot; June</span>
+            </div>
+            <div class="ld-row"><span class="k">Source</span><span class="ld-src">Monthly Report June 2026</span></div>
+            <div class="ld-row"><span class="k">Location</span><span>Page 4, trading summary table</span></div>
+            <div class="ld-row"><span class="k">Ingested</span><span>6 July 2026, 07:12 CET</span></div>
+            <div class="ld-row"><span class="k">Method</span><span>Table extraction, reconciled to trial balance</span></div>
+            <div class="ld-row"><span class="k">Edits</span><span>None</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SECURITY ============================ -->
+<section class="section section--tight" id="security">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow">Security and governance</span>
+      <h2 class="h-lg">Built for material non-public information.</h2>
+      <p class="lede lede--wide">
+        A portfolio cockpit holds some of the most sensitive information a fund has. The controls are
+        agreed per fund, in writing, before a single document is connected.
+      </p>
+    </div>
+
+    <div class="sec-grid">
+      <article class="sec-tile reveal">
+        <span class="sec-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+          </svg>
+        </span>
+        <h3>Read only by design</h3>
+        <p>Connectors request read access only. There is no path from the cockpit back into an ERP, a bank account or a board portal.</p>
+      </article>
+
+      <article class="sec-tile reveal" style="--d:70ms">
+        <span class="sec-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/>
+          </svg>
+        </span>
+        <h3>EU hosting</h3>
+        <p>Documents and derived data stay inside the European Union, encrypted in transit and at rest, in an environment dedicated to your fund.</p>
+      </article>
+
+      <article class="sec-tile reveal" style="--d:140ms">
+        <span class="sec-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M17 4.5a3.5 3.5 0 0 1 0 6.9M21 20v-1.5a4 4 0 0 0-3-3.8"/>
+          </svg>
+        </span>
+        <h3>Access control per company</h3>
+        <p>Deal team membership decides who sees which company. Remove a right and the history disappears from that person's view immediately.</p>
+      </article>
+
+      <article class="sec-tile reveal" style="--d:210ms">
+        <span class="sec-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>
+          </svg>
+        </span>
+        <h3>Never used for model training</h3>
+        <p>Your documents, figures and questions are not used to train models, ours or anyone else's. That is contractual, not a setting.</p>
+      </article>
+
+      <article class="sec-tile reveal" style="--d:280ms">
+        <span class="sec-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 4h6v3H9z"/><path d="M15 5.5h3.5V20H5.5V5.5H9"/><path d="M8.5 12.5l2 2 4.5-4.5"/>
+          </svg>
+        </span>
+        <h3>Human review, with an audit trail</h3>
+        <p>Every AI output can be read next to its source. Every correction is logged with who made it, what changed and when.</p>
+      </article>
+    </div>
+
+    <p class="sec-footnote reveal">
+      Connector scope, retention and hosting are agreed per fund before anything is connected.
+      Nothing is ingested without a signed scope.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ BUILT BY WAIMAKERS ============================ -->
+<section class="section section--tight" id="waimakers">
+  <hr class="rule">
+  <div class="shell" style="padding-top:clamp(3rem,6vw,4.5rem)">
+    <div class="maker">
+      <div class="reveal">
+        <span class="eyebrow">Built by Waimakers</span>
+        <p class="maker-motto"><span>Learn.</span> <span>Lead.</span> <span>Make.</span></p>
+        <p class="maker-sub">Make work exciting, make businesses unstoppable.</p>
+        <svg class="maker-ridge" viewBox="0 0 420 90" aria-hidden="true" focusable="false">
+          <path d="M0 78 L64 34 L104 58 L158 18 L212 62 L266 28 L322 66 L370 40 L420 72"
+                fill="none" stroke="#ff6635" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M0 88 L64 48 L104 70 L158 32 L212 74 L266 42 L322 78 L370 54 L420 84"
+                fill="none" stroke="#d9d5cb" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="158" cy="18" r="4" fill="#ff6635"/>
+          <circle cx="266" cy="28" r="3" fill="#008f9c"/>
+        </svg>
+      </div>
+      <div class="reveal" style="--d:80ms">
+        <p class="lede lede--wide">
+          Waimakers is an AI transformation boutique in Amsterdam. We train teams, lead programmes,
+          and build the tools that come out of them.
+        </p>
+        <p>
+          Portfolio Intelligence grew out of our work with private equity investment teams. The same
+          problem turned up in every fund we met: the reporting is all there, and there is no time to
+          read it. This is the answer we built, moving from confusion to confidence, one cited number
+          at a time.
+        </p>
+
+        <div class="stats">
+          <div class="stat"><span class="n">8.9/10</span><span class="l">Client satisfaction</span></div>
+          <div class="stat"><span class="n">5,000+</span><span class="l">Professionals trained</span></div>
+          <div class="stat"><span class="n">400+</span><span class="l">Projects delivered</span></div>
+          <div class="stat"><span class="n">350+</span><span class="l">Companies served</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FINAL CTA ============================ -->
+<section class="section band-dark cta-final" id="contact">
+  <div class="glow glow--warm" aria-hidden="true"></div>
+  <div class="shell">
+    <div class="reveal">
+      <span class="eyebrow eyebrow--onDark" style="justify-content:center">Contact</span>
+      <h2>Every great AI initiative starts with a conversation.</h2>
+      <p class="lede">
+        Thirty minutes, your portfolio, and an honest read on whether this is worth your time. If it
+        is not, we will say so.
+      </p>
+      <div class="btn-row">
+        <a class="btn" href="https://calendly.com/hidde-waimakers/30min" target="_blank" rel="noopener">
+          Schedule Free Call
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="btn btn--onDark" href="#demo">See the cockpit again</a>
+      </div>
+      <a class="cta-mail" href="mailto:h.vandenbergh@waimakers.com?subject=Portfolio%20Intelligence">h.vandenbergh@waimakers.com</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-top">
+      <span class="footer-motto">Learn. Lead. Make.</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#what">What it does</a>
+        <a href="#demo">See it in action</a>
+        <a href="#how">How it works</a>
+        <a href="#security">Security</a>
+        <a href="https://calendly.com/hidde-waimakers/30min" target="_blank" rel="noopener">Schedule Free Call</a>
+        <a href="mailto:h.vandenbergh@waimakers.com">Email us</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>AI Transformation Boutique &middot; Amsterdam &middot; &copy; 2026 Waimakers</span>
+      <span class="footer-disclaimer">
+        All product data, company names and documents shown on this page are fictional demo data,
+        created for illustration only.
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
