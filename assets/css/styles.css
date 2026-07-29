@@ -382,7 +382,8 @@ a { color: inherit; }
 .nav-toggle[aria-expanded="true"] span::before { transform: rotate(45deg); }
 .nav-toggle[aria-expanded="true"] span::after { transform: translateY(-1.6px) rotate(-45deg); }
 
-@media (max-width: 900px) {
+/* Six nav links plus the call button need room. Below this, the menu collapses. */
+@media (max-width: 1100px) {
   .nav-toggle { display: inline-flex; }
   .header-cta { display: none; }
   .site-nav {
@@ -402,7 +403,14 @@ a { color: inherit; }
     margin-top: 1.15rem;
     border-bottom: 0;
   }
-  .site-nav .nav-cta .btn { width: 100%; justify-content: center; }
+  .site-nav .nav-cta .btn {
+    width: 100%;
+    justify-content: center;
+    display: inline-flex;
+    padding: 0.95rem 1.6rem;
+    color: var(--btn-fg);
+  }
+  .site-nav .nav-cta .btn::after { display: none; }
 }
 
 /* --- 7. Hero ------------------------------------------------------------- */
@@ -709,6 +717,142 @@ a { color: inherit; }
   letter-spacing: 0.02em;
 }
 
+/* --- 9b. Live sources ---------------------------------------------------- */
+
+.sources { background: var(--bg-warm); overflow: hidden; }
+.sources .contour-bg { opacity: 0.5; }
+.sources .shell { position: relative; }
+
+/* The lag story: three steps from month close to board meeting */
+.lag-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.9rem;
+}
+.lag-step {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 1.2rem 1.3rem 1.3rem;
+}
+.lag-step .lag-n {
+  display: block;
+  font-family: var(--display);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--orange);
+  margin-bottom: 0.75rem;
+}
+.lag-step .lag-when {
+  display: block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.08rem;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.2rem;
+}
+.lag-step .lag-what { display: block; font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; }
+.lag-step::after {
+  content: "";
+  position: absolute;
+  right: -0.62rem; top: 50%;
+  width: 0.34rem; height: 0.34rem;
+  border-top: 1.5px solid var(--orange);
+  border-right: 1.5px solid var(--orange);
+  transform: translateY(-50%) rotate(45deg);
+}
+.lag-step:last-child::after { display: none; }
+.lag-step--late {
+  background: var(--orange-wash);
+  border-color: rgba(255, 102, 53, 0.35);
+}
+
+@media (max-width: 900px) {
+  .lag-strip { grid-template-columns: 1fr; gap: 1.4rem; }
+  .lag-step::after {
+    right: auto; left: 1.6rem;
+    top: auto; bottom: -1.05rem;
+    transform: rotate(135deg);
+  }
+}
+
+.lag-contrast {
+  margin: clamp(1.4rem, 3vw, 2rem) 0 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  max-width: 52ch;
+}
+.lag-contrast span { color: var(--orange); }
+
+/* Proof strip, same mechanic as the hero claim */
+.proof-strip {
+  margin-top: clamp(1.4rem, 3vw, 2rem);
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--card);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+.proof-strip .claim { margin-bottom: 0; }
+
+/* Connector chips */
+.conn { margin-top: clamp(2.4rem, 5vw, 3.5rem); }
+.conn-head {
+  font-family: var(--body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin: 0;
+}
+.chip-grid {
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  gap: 0.6rem;
+}
+.chip {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 0.62rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.3;
+}
+.chip--wide {
+  grid-column: 1 / -1;
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--line-strong);
+  color: var(--ink-mute);
+}
+.conn-note {
+  margin: 0.9rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-mute);
+  max-width: 62ch;
+}
+
 /* --- 10. Dark band ------------------------------------------------------- */
 
 .band-dark {
@@ -731,6 +875,23 @@ a { color: inherit; }
   right: -10rem; top: -10rem;
   background: radial-gradient(circle at 50% 50%, rgba(255, 102, 53, 0.3), transparent 68%);
   opacity: 0.45;
+}
+
+/* --- 10b. Intelligence layer --------------------------------------------- */
+
+.intel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1.15rem;
+}
+.intel-grid .f-card > p { margin-bottom: 0; }
+
+.intel-quote {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  text-align: center;
+  max-width: 62rem;
+  margin-inline: auto;
 }
 
 /* --- 11. How it works ---------------------------------------------------- */
@@ -1202,6 +1363,25 @@ a { color: inherit; }
 @keyframes pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(255, 102, 53, 0.5); opacity: 1; }
   50% { box-shadow: 0 0 0 5px rgba(255, 102, 53, 0); opacity: 0.65; }
+}
+
+/* Connected sources strip, directly under the app bar */
+.app-sources {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 1.1rem;
+  background: var(--m-card);
+  border-bottom: 1px solid var(--m-line);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--m-mute);
+}
+.app-sources .live {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--m-green);
+  flex: none;
 }
 
 .app-body { padding: 1.1rem; display: grid; gap: 1.1rem; }

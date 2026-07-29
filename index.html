@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio Intelligence · Waimakers</title>
-<meta name="description" content="Portfolio Intelligence is the cockpit for private equity investment teams. It reads every monthly report, board pack and management call across the portfolio, surfaces what needs attention, and links every number back to its source document.">
+<meta name="description" content="Portfolio Intelligence is the cockpit for private equity investment teams. It reads every monthly report, board pack and management call across the portfolio, connects read-only to the finance and CRM systems your companies already run, surfaces what needs attention, and links every number back to its source document.">
 <meta name="author" content="Waimakers">
 <meta name="theme-color" content="#f8f5f0">
 
@@ -44,6 +44,7 @@
     <nav class="site-nav" id="siteNav" aria-label="Primary">
       <ul>
         <li><a href="#what">What it does</a></li>
+        <li><a href="#sources">Live sources</a></li>
         <li><a href="#demo">See it in action</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#security">Security</a></li>
@@ -78,7 +79,8 @@
       <p class="lede lede--wide">
         Portfolio Intelligence is the cockpit for private equity investment teams. It reads every
         monthly report, board pack and management call across your portfolio, shows what moved and
-        what is at risk, and lets you click any number straight through to the document it came from.
+        what is at risk, and lets you click any number straight through to the document or system it
+        came from.
       </p>
 
       <div class="btn-row hero-cta">
@@ -200,7 +202,7 @@
         <span class="idx">02</span>
         <div>
           <h3>Monitoring looks backwards</h3>
-          <p>By the time a KPI surfaces in the quarterly review, the quarter that caused it is already closed.</p>
+          <p>The June pack arrives in the middle of July. The numbers are six weeks old before the first question is asked.</p>
         </div>
       </article>
       <article class="pain reveal" style="--d:180ms">
@@ -334,6 +336,76 @@
   </div>
 </section>
 
+<!-- ============================ LIVE SOURCES ============================ -->
+<section class="section sources" id="sources">
+  <div class="contour-bg" aria-hidden="true"></div>
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow">Live sources</span>
+      <h2 class="h-lg">See what management sees, when they see it.</h2>
+      <p class="lede lede--wide">
+        The board pack is a summary, written weeks after the month it describes. Portfolio
+        Intelligence also connects read-only to the systems your companies actually run, so every KPI
+        drills down past the pack: from a portfolio number to the ledger entry, the pipeline, the
+        contract, the bank feed. More documents and more sources than any monthly update can carry.
+      </p>
+    </div>
+
+    <ol class="lag-strip reveal">
+      <li class="lag-step">
+        <span class="lag-n">01</span>
+        <span class="lag-when">30 June</span>
+        <span class="lag-what">The month closes.</span>
+      </li>
+      <li class="lag-step">
+        <span class="lag-n">02</span>
+        <span class="lag-when">Mid July</span>
+        <span class="lag-what">The pack lands.</span>
+      </li>
+      <li class="lag-step lag-step--late">
+        <span class="lag-n">03</span>
+        <span class="lag-when">Late July</span>
+        <span class="lag-what">The board reads numbers that are six weeks old.</span>
+      </li>
+    </ol>
+
+    <p class="lag-contrast reveal" style="--d:60ms">
+      Portfolio Intelligence reads the source systems daily.
+      <span>The cockpit is about yesterday, not about last month.</span>
+    </p>
+
+    <div class="hero-proof proof-strip reveal" style="--d:120ms">
+      <p class="claim">
+        Age of the numbers in front of the board:
+        <span class="from">about six weeks</span>
+        <span class="to"><span class="to-arrow" aria-hidden="true">&rarr;</span> about one day</span>
+      </p>
+      <p class="claim-label">Live from the systems themselves. Not text boxes retyped from last month's deck.</p>
+    </div>
+
+    <div class="conn reveal" style="--d:60ms">
+      <h3 class="conn-head">Plugs into the stack your companies already run</h3>
+      <ul class="chip-grid">
+        <li class="chip">Exact Online</li>
+        <li class="chip">Twinfield</li>
+        <li class="chip">AFAS</li>
+        <li class="chip">Sage</li>
+        <li class="chip">Xero</li>
+        <li class="chip">NetSuite</li>
+        <li class="chip">Salesforce</li>
+        <li class="chip">HubSpot</li>
+        <li class="chip">Pipedrive</li>
+        <li class="chip">Microsoft Dynamics 365</li>
+        <li class="chip chip--wide">+ board portals, data rooms, bank feeds and meeting transcripts</li>
+      </ul>
+      <p class="conn-note">
+        Read-only, with company-by-company consent. Example integrations; all trademarks belong to
+        their owners.
+      </p>
+    </div>
+  </div>
+</section>
+
 <!-- ============================ MOCKUP ============================ -->
 <section class="section band-dark demo-band" id="demo">
   <div class="contour-bg" aria-hidden="true"></div>
@@ -363,6 +435,11 @@
           <span class="sep" aria-hidden="true"></span>
           <span class="app-product">Portfolio Intelligence</span>
           <span class="demo-badge"><i class="pulse" aria-hidden="true"></i> Illustrative demo &middot; fictional data</span>
+        </div>
+
+        <div class="app-sources">
+          <i class="live" aria-hidden="true"></i>
+          <span>23 sources connected &middot; ERP, CRM, bank feeds, transcripts &middot; last sync 06:40</span>
         </div>
 
         <div class="app-body">
@@ -474,6 +551,11 @@
                   <span class="s-text">Chair utilisation is above 88% in five of six clinics, a capacity constraint ahead of the Q3 plan.</span>
                   <span class="s-src">Operations pack June 2026, page 3</span>
                 </li>
+                <li>
+                  <span class="s-co">Nordlys Packaging</span>
+                  <span class="s-text">A competitor launched a lighter 33cl can line priced 4% below list. Flagged against the volume assumption in the April board pack.</span>
+                  <span class="s-src">Competitor radar, 2 July 2026 &middot; board pack April 2026, page 6</span>
+                </li>
               </ul>
             </section>
           </div>
@@ -558,6 +640,68 @@
     <p class="demo-caption">
       Alderhorn Capital Partners and every company, figure and document shown here are fictional,
       generated for demonstration. Any resemblance to an existing fund or business is unintended.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ INTELLIGENCE LAYER ============================ -->
+<section class="section" id="intelligence">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow">The intelligence layer</span>
+      <h2 class="h-lg">A dashboard shows numbers. This one remembers.</h2>
+      <p class="lede lede--wide">
+        Live data answers what moved. The intelligence layer answers whether it matters. It carries
+        the history of every meeting and report, learns each company's rhythm, and watches the market
+        outside the portfolio.
+      </p>
+    </div>
+
+    <div class="intel-grid">
+      <article class="f-card reveal">
+        <span class="f-num">01</span>
+        <h3>Meeting and report memory</h3>
+        <p>
+          Every board call, management meeting and previous report stays in context. When a margin
+          slips, the cockpit recalls what management said about it two boards ago, what was promised,
+          and what happened next.
+        </p>
+      </article>
+
+      <article class="f-card reveal" style="--d:70ms">
+        <span class="f-num">02</span>
+        <h3>Patterns and cycles</h3>
+        <p>
+          It learns each company's seasonality: quarter-end spikes, holiday weekends, the calendar
+          dates that always dent performance. A dip that fits the cycle is noted quietly. A dip that
+          breaks it is flagged.
+        </p>
+      </article>
+
+      <article class="f-card reveal" style="--d:140ms">
+        <span class="f-num">03</span>
+        <h3>Competitor radar</h3>
+        <p>
+          A continuous scan of each company's competitive field: pricing moves, product launches,
+          funding rounds, hiring surges. External signals land next to the internal numbers they
+          touch, so the radar check is part of the monthly picture, not a separate exercise.
+        </p>
+      </article>
+
+      <article class="f-card reveal" style="--d:210ms">
+        <span class="f-num">04</span>
+        <h3>Chat with your portfolio</h3>
+        <p>
+          Ask questions in plain language, across companies, months and documents. Which companies
+          are exposed to the same supplier? What did we say about churn in March? Every answer
+          arrives with citations you can click.
+        </p>
+      </article>
+    </div>
+
+    <p class="problem-quote intel-quote reveal">
+      The dashboard is the surface.
+      <span>The value is the drill-down underneath it, and the memory behind it.</span>
     </p>
   </div>
 </section>
@@ -794,6 +938,7 @@
       <span class="footer-motto">Learn. Lead. Make.</span>
       <nav class="footer-links" aria-label="Footer">
         <a href="#what">What it does</a>
+        <a href="#sources">Live sources</a>
         <a href="#demo">See it in action</a>
         <a href="#how">How it works</a>
         <a href="#security">Security</a>
