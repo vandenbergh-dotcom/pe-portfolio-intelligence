@@ -840,6 +840,7 @@ a { color: inherit; }
   letter-spacing: -0.018em;
 }
 .problem-quote span { color: var(--orange-light); }
+.problem-quote .nb { white-space: nowrap; }
 
 @media (max-width: 900px) {
   .problem-grid { grid-template-columns: 1fr; }
