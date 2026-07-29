@@ -624,11 +624,22 @@
             </div>
           </section>
 
-          <div class="ask-bar">
-            <span aria-hidden="true">&#9906;</span>
-            <span id="askText">Ask across the portfolio: which companies are behind on working capital?</span>
-            <span class="caret" aria-hidden="true"></span>
-            <span class="ask-key">Every answer cited</span>
+          <div class="ask-block" id="askBlock">
+            <div class="ask-bar">
+              <span aria-hidden="true">&#9906;</span>
+              <span id="askText">Ask across the portfolio: which companies are behind on working capital?</span>
+              <span class="caret" aria-hidden="true"></span>
+              <span class="ask-key">Every answer cited</span>
+            </div>
+
+            <div class="ask-chips" id="askChips" role="group" aria-label="Example questions to ask the portfolio">
+              <button type="button" class="ask-chip" data-ask="0" aria-pressed="false">Which companies are behind on working capital?</button>
+              <button type="button" class="ask-chip" data-ask="1" aria-pressed="false">What did management promise about Verdantia's margin?</button>
+              <button type="button" class="ask-chip" data-ask="2" aria-pressed="false">Who is exposed to aluminium price moves?</button>
+              <button type="button" class="ask-chip" data-ask="3" aria-pressed="false">Which dips broke their usual seasonal cycle?</button>
+            </div>
+
+            <div class="ask-answer" id="askAnswer" aria-live="polite" hidden></div>
           </div>
         </div>
 
@@ -678,8 +689,14 @@
         </p>
       </article>
 
-      <article class="f-card reveal" style="--d:140ms">
+      <article class="f-card f-card--radar reveal" style="--d:140ms">
         <span class="f-num">03</span>
+        <span class="radar" aria-hidden="true">
+          <span class="radar-sweep"></span>
+          <i class="radar-blip radar-blip--1"></i>
+          <i class="radar-blip radar-blip--2"></i>
+          <i class="radar-blip radar-blip--3"></i>
+        </span>
         <h3>Competitor radar</h3>
         <p>
           A continuous scan of each company's competitive field: pricing moves, product launches,
@@ -896,11 +913,11 @@
           at a time.
         </p>
 
-        <div class="stats">
-          <div class="stat"><span class="n">8.9/10</span><span class="l">Client satisfaction</span></div>
-          <div class="stat"><span class="n">5,000+</span><span class="l">Professionals trained</span></div>
-          <div class="stat"><span class="n">400+</span><span class="l">Projects delivered</span></div>
-          <div class="stat"><span class="n">350+</span><span class="l">Companies served</span></div>
+        <div class="stats" id="stats">
+          <div class="stat"><span class="n" data-count="8.9" data-decimals="1" data-suffix="/10">8.9/10</span><span class="l">Client satisfaction</span></div>
+          <div class="stat"><span class="n" data-count="5000" data-group="1" data-suffix="+">5,000+</span><span class="l">Professionals trained</span></div>
+          <div class="stat"><span class="n" data-count="400" data-suffix="+">400+</span><span class="l">Projects delivered</span></div>
+          <div class="stat"><span class="n" data-count="350" data-suffix="+">350+</span><span class="l">Companies served</span></div>
         </div>
       </div>
     </div>

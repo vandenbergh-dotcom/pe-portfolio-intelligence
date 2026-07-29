@@ -56,8 +56,82 @@
     Array.prototype.forEach.call(revealables, function (el) { io.observe(el); });
   }
 
+  /* --- Count up the Waimakers stat band once, when it scrolls into view --- */
+  var statBand = document.getElementById('stats');
+  if (statBand && !reduceMotion && 'IntersectionObserver' in window) {
+    var counters = statBand.querySelectorAll('.n[data-count]');
+
+    var groupInt = function (n) {
+      var s = String(n);
+      var out = '';
+      var c = 0;
+      for (var i = s.length - 1; i >= 0; i--) {
+        out = s.charAt(i) + out;
+        c++;
+        if (c % 3 === 0 && i > 0) { out = ',' + out; }
+      }
+      return out;
+    };
+
+    var runCount = function (el) {
+      var target = parseFloat(el.getAttribute('data-count'));
+      var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      var suffix = el.getAttribute('data-suffix') || '';
+      var group = el.getAttribute('data-group') === '1';
+      var final = el.textContent;
+      var start = 0;
+      var duration = 900;
+      var settled = false;
+
+      /* The band must always come to rest on the exact original string, even if
+         requestAnimationFrame is throttled or the tab is hidden part way. */
+      var settle = function () {
+        if (settled) { return; }
+        settled = true;
+        el.textContent = final;
+      };
+
+      var step = function (now) {
+        if (settled) { return; }
+        if (!start) { start = now; }
+        var p = Math.min(1, (now - start) / duration);
+        if (p >= 1) { settle(); return; }
+        var eased = 1 - Math.pow(1 - p, 3);
+        var v = target * eased;
+        var shown = decimals > 0 ? v.toFixed(decimals) : String(Math.round(v));
+        if (group && decimals === 0) { shown = groupInt(shown); }
+        el.textContent = shown + suffix;
+        window.requestAnimationFrame(step);
+      };
+
+      el.textContent = (decimals > 0 ? (0).toFixed(decimals) : '0') + suffix;
+      window.requestAnimationFrame(step);
+      window.setTimeout(settle, duration + 200);
+    };
+
+    var statIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) { return; }
+        statIo.disconnect();
+        Array.prototype.forEach.call(counters, runCount);
+      });
+    }, { threshold: 0.35 });
+    statIo.observe(statBand);
+  }
+
   /* --- Ask the data: rotating example question --------------------------- */
   var askText = document.getElementById('askText');
+  var askRotateTimer = null;
+  var askSwapTimer = null;
+
+  function stopAskRotation() {
+    window.clearInterval(askRotateTimer);
+    window.clearTimeout(askSwapTimer);
+    askRotateTimer = null;
+    askSwapTimer = null;
+    if (askText) { askText.classList.remove('is-swapping'); }
+  }
+
   if (askText && !reduceMotion) {
     var questions = [
       'Ask across the portfolio: which companies are behind on working capital?',
@@ -66,9 +140,9 @@
       'Ask across the portfolio: which commitments from the last board are still open?'
     ];
     var qi = 0;
-    window.setInterval(function () {
+    askRotateTimer = window.setInterval(function () {
       askText.classList.add('is-swapping');
-      window.setTimeout(function () {
+      askSwapTimer = window.setTimeout(function () {
         qi = (qi + 1) % questions.length;
         askText.textContent = questions[qi];
         askText.classList.remove('is-swapping');
@@ -220,6 +294,63 @@
   };
 
   var MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  /* Ask the portfolio: four canned questions with cited, fictional answers.
+     Row shape: [key, value, kind] where kind is 'doc', 'live' or omitted. */
+  var ASKS = [
+    {
+      chip: 'Which companies are behind on working capital?',
+      ask: 'Ask across the portfolio: which companies are behind on working capital?',
+      answer: 'Three companies are absorbing more cash than the plan assumed: Tarnwood Logistics, ' +
+              'Fenwick Coatings and Sablefield Energy. Fenwick is the sharpest move, with DSO at 61 days ' +
+              'against a 48 day plan and two customers at 24% of revenue now past terms. Together the ' +
+              'three hold €4.6m more working capital than the June budget carried.',
+      rows: [
+        ['Live ledger', 'Exact Online receivables, 3 companies, synced this morning 06:40', 'live'],
+        ['Document', 'Fenwick Coatings, Monthly Report June 2026, page 4', 'doc'],
+        ['Cross-check', 'Trial balances June 2026, accounts 1300 to 1390']
+      ]
+    },
+    {
+      chip: "What did management promise about Verdantia's margin?",
+      ask: 'Ask Verdantia Foods: what did management promise about margin?',
+      answer: 'At the April board, management committed to price increases from June, worth 90bps of ' +
+              'margin in the second half. The June pack moves them to August and attaches no revised ' +
+              'bridge, which costs about €0.4m of full year EBITDA on the same volume. The commitment ' +
+              'is still open in the tracker, two cycles on.',
+      rows: [
+        ['Document', 'Verdantia Foods, board minutes 14 April 2026, page 3', 'doc'],
+        ['Live transcript', 'Meeting transcription feed, management call 9 July 2026, 14:22', 'live'],
+        ['Commitment', 'Open since 14 April, promised versus delivered: not delivered']
+      ]
+    },
+    {
+      chip: 'Who is exposed to aluminium price moves?',
+      ask: 'Ask across the portfolio: who is exposed to aluminium price moves?',
+      answer: 'Two companies, through the same supplier. Nordlys Packaging buys rolled aluminium for ' +
+              'can stock, about 18% of cost of goods, and Fenwick Coatings takes aluminium pigment from ' +
+              'Kestrel Metals BV, which is a creditor in both ledgers. A 10% move in the aluminium price ' +
+              'is worth roughly €1.1m across the two, and neither is covered beyond December.',
+      rows: [
+        ['Live ledgers', 'Exact Online and AFAS purchase ledgers, synced this morning 06:40', 'live'],
+        ['Supplier overlap', 'Kestrel Metals BV, top 10 creditor at both companies'],
+        ['Document', 'Nordlys Packaging, board pack April 2026, page 6', 'doc']
+      ]
+    },
+    {
+      chip: 'Which dips broke their usual seasonal cycle?',
+      ask: 'Ask across the portfolio: which dips broke their usual seasonal cycle?',
+      answer: 'One of the four June dips broke the pattern. Tarnwood Logistics fell 9% against a cycle ' +
+              'that normally gains 2% into June, the first break in eighteen months. Verdantia, Fenwick ' +
+              'and Sablefield all dipped inside their normal summer range, so they are noted rather than ' +
+              'flagged.',
+      rows: [
+        ['Pattern model', '18 months of monthly actuals, 8 companies'],
+        ['Live ledger', 'Twinfield revenue postings, synced this morning 06:40', 'live'],
+        ['Document', 'Tarnwood Logistics, Monthly Report June 2026, page 2', 'doc']
+      ]
+    }
+  ];
 
   var app = document.getElementById('app');
   if (!app) { return; }
@@ -544,6 +675,125 @@
   window.addEventListener('resize', function () {
     if (!citePop.hidden && activeTrigger) { positionPop(activeTrigger); }
   }, { passive: true });
+
+  /* --- Ask the portfolio: chip driven chat mock --------------------------- */
+
+  var askChips = document.getElementById('askChips');
+  var askAnswer = document.getElementById('askAnswer');
+
+  if (askChips && askAnswer && askText) {
+    var typeTimer = null;
+    var revealTimer = null;
+    var activeChip = null;
+
+    var setChipState = function (chip) {
+      Array.prototype.forEach.call(askChips.querySelectorAll('.ask-chip'), function (c) {
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+    };
+
+    var answerMarkup = function (item) {
+      var rows = item.rows.map(function (r) {
+        var cls = 'v';
+        if (r[2] === 'doc') { cls += ' cp-doc'; }
+        if (r[2] === 'live') { cls += ' cp-live'; }
+        return '<div class="cp-row"><span class="k">' + r[0] + '</span>' +
+               '<span class="' + cls + '">' + r[1] + '</span></div>';
+      }).join('');
+      return '<div class="aa-head"><span aria-hidden="true">&#9679;</span> Answer, with sources' +
+             '<button type="button" class="cp-close" aria-label="Dismiss this answer">&times;</button></div>' +
+             '<div class="aa-q">' + item.chip + '</div>' +
+             '<div class="aa-text">' + item.answer + '</div>' +
+             '<div class="cp-rows">' + rows + '</div>' +
+             '<div class="cp-foot">Fictional demo answer, generated for this page.</div>';
+    };
+
+    var showAnswer = function (item) {
+      askAnswer.hidden = false;
+      askAnswer.innerHTML = answerMarkup(item);
+      if (reduceMotion) {
+        askAnswer.classList.add('is-in');
+        return;
+      }
+      askAnswer.classList.remove('is-in');
+      window.requestAnimationFrame(function () {
+        askAnswer.classList.add('is-in');
+      });
+    };
+
+    var hideAnswer = function () {
+      window.clearTimeout(revealTimer);
+      revealTimer = null;
+      askAnswer.classList.remove('is-in');
+      askAnswer.hidden = true;
+      askAnswer.innerHTML = '';
+      setChipState(null);
+    };
+
+    var typeInto = function (text, done) {
+      window.clearInterval(typeTimer);
+      typeTimer = null;
+      if (reduceMotion) {
+        askText.textContent = text;
+        done();
+        return;
+      }
+      askText.textContent = '';
+      var i = 0;
+      typeTimer = window.setInterval(function () {
+        i++;
+        askText.textContent = text.slice(0, i);
+        if (i >= text.length) {
+          window.clearInterval(typeTimer);
+          typeTimer = null;
+          done();
+        }
+      }, 18);
+    };
+
+    var runAsk = function (chip) {
+      var idx = parseInt(chip.getAttribute('data-ask'), 10);
+      var item = ASKS[idx];
+      if (!item) { return; }
+
+      stopAskRotation();
+      window.clearTimeout(revealTimer);
+      activeChip = chip;
+      setChipState(chip);
+
+      typeInto(item.ask, function () {
+        if (reduceMotion) {
+          showAnswer(item);
+          return;
+        }
+        revealTimer = window.setTimeout(function () {
+          showAnswer(item);
+        }, 400);
+      });
+    };
+
+    askChips.addEventListener('click', function (e) {
+      var chip = e.target.closest ? e.target.closest('.ask-chip') : null;
+      if (!chip) { return; }
+      runAsk(chip);
+    });
+
+    askAnswer.addEventListener('click', function (e) {
+      if (!e.target.closest || !e.target.closest('.cp-close')) { return; }
+      hideAnswer();
+      if (activeChip && activeChip.focus) { activeChip.focus(); }
+    });
+
+    var askBlock = document.getElementById('askBlock');
+    if (askBlock) {
+      askBlock.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || askAnswer.hidden) { return; }
+        var wasInside = askAnswer.contains(document.activeElement);
+        hideAnswer();
+        if (wasInside && activeChip && activeChip.focus) { activeChip.focus(); }
+      });
+    }
+  }
 
   /* --- Init --------------------------------------------------------------- */
   renderCompany();
