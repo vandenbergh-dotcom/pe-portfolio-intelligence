@@ -8,6 +8,25 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* --- Escape routing -----------------------------------------------------
+     One press closes one layer, the topmost one that is actually open. Every
+     dismissable layer registers here with a priority instead of listening for
+     Escape itself, which is what used to make a single press close two of them
+     at once. Handlers return true when they were open and have handled it. */
+  var escapeLayers = [];
+
+  function registerEscapeLayer(priority, handler) {
+    escapeLayers.push({ priority: priority, handle: handler });
+    escapeLayers.sort(function (a, b) { return b.priority - a.priority; });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') { return; }
+    for (var i = 0; i < escapeLayers.length; i++) {
+      if (escapeLayers[i].handle() === true) { return; }
+    }
+  });
+
   /* --- Header shadow on scroll ------------------------------------------ */
   var header = document.querySelector('.site-header');
   if (header) {
@@ -32,11 +51,13 @@
     siteNav.addEventListener('click', function (e) {
       if (e.target.closest('a')) { setNav(false); }
     });
-    document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') { return; }
-      var wasInside = siteNav.classList.contains('is-open') && siteNav.contains(document.activeElement);
+    /* Lowest layer: only reached once nothing above it was open. */
+    registerEscapeLayer(10, function () {
+      if (!siteNav.classList.contains('is-open')) { return false; }
+      var wasInside = siteNav.contains(document.activeElement);
       setNav(false);
       if (wasInside) { navToggle.focus(); }
+      return true;
     });
   }
 
@@ -307,8 +328,8 @@
               'against a 48 day plan and two customers at 24% of revenue now past terms. Together the ' +
               'three hold €4.6m more working capital than the June budget carried.',
       rows: [
-        ['Live ledger', 'Exact Online receivables, 3 companies, synced 5 minutes ago', 'live', 'exact-ledger'],
-        ['Document', 'Fenwick Coatings, Monthly Report June 2026, page 4', 'doc', 'verdantia-june'],
+        ['Live ledger', 'Exact Online receivables, 3 companies, synced 5 minutes ago', 'live'],
+        ['Document', 'Fenwick Coatings, Monthly Report June 2026, page 4', 'doc', 'fenwick-june'],
         ['Cross-check', 'Trial balances June 2026, accounts 1300 to 1390']
       ]
     },
@@ -333,7 +354,7 @@
               'Kestrel Metals BV, which is a creditor in both ledgers. A 10% move in the aluminium price ' +
               'is worth roughly €1.1m across the two, and neither is covered beyond December.',
       rows: [
-        ['Live ledgers', 'Exact Online and AFAS purchase ledgers, synced 5 minutes ago', 'live', 'exact-ledger'],
+        ['Live ledgers', 'Exact Online and AFAS purchase ledgers, synced 5 minutes ago', 'live'],
         ['Supplier overlap', 'Kestrel Metals BV, top 10 creditor at both companies'],
         ['Document', 'Nordlys Packaging, board pack April 2026, page 6', 'doc', 'nordlys-april']
       ]
@@ -347,8 +368,8 @@
               'flagged.',
       rows: [
         ['Pattern model', '18 months of monthly actuals, 8 companies'],
-        ['Live ledger', 'Twinfield revenue postings, synced 5 minutes ago', 'live', 'exact-ledger'],
-        ['Document', 'Tarnwood Logistics, Monthly Report June 2026, page 2', 'doc', 'verdantia-june']
+        ['Live ledger', 'Twinfield revenue postings, synced 5 minutes ago', 'live'],
+        ['Document', 'Tarnwood Logistics, Monthly Report June 2026, page 4', 'doc', 'tarnwood-june']
       ]
     }
   ];
@@ -383,6 +404,88 @@
         '<tr><td>Net debt</td><td>18.40</td><td>17.90</td><td>(0.50)</td></tr>' +
         '</tbody></table>' +
         '<p class="kb-note">Prepared by the finance team, 4 July 2026. Figures unaudited.</p>' +
+        '</div>'
+    },
+    'fenwick-june': {
+      doc: 'Fenwick Coatings, Monthly Report June 2026',
+      page: 'page 4',
+      html:
+        '<div class="kb-sheet">' +
+        '<div class="kb-doc-meta"><span>Fenwick Coatings B.V.</span><span>Monthly Report, June 2026</span><span>Page 4 of 27</span></div>' +
+        '<h4 class="kb-h">4. Trading summary and working capital</h4>' +
+        '<p>Revenue for June closed at &euro;4.41m against a budget of &euro;4.38m. Volume was ahead in ' +
+        'industrial and behind in marine, and the aluminium pigment pass-through agreed in March landed in ' +
+        'full for the first time.</p>' +
+        '<p><mark class="kb-hit">Debtor days ended the month at 61 against a plan of 48. Two national ' +
+        'accounts, together 24% of revenue, are now beyond agreed terms, one of them for a second ' +
+        'consecutive month. No provision has been raised and no payment plan is in place.</mark></p>' +
+        '<p>Aluminium pigment is bought from Kestrel Metals BV on a rolling quarterly price. Cover runs to ' +
+        'December and nothing has been placed beyond it.</p>' +
+        '<table class="kb-figs">' +
+        '<caption>Trading summary, EUR m</caption>' +
+        '<thead><tr><th scope="col">EUR m</th><th scope="col">June</th><th scope="col">Budget</th><th scope="col">Variance</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><td>Revenue</td><td>4.41</td><td>4.38</td><td>0.03</td></tr>' +
+        '<tr><td>Gross profit</td><td>1.38</td><td>1.41</td><td>(0.03)</td></tr>' +
+        '<tr><td>EBITDA</td><td>0.52</td><td>0.56</td><td>(0.04)</td></tr>' +
+        '<tr><td>Debtor days</td><td>61</td><td>48</td><td>(13)</td></tr>' +
+        '</tbody></table>' +
+        '<p class="kb-note">Prepared by the finance team, 3 July 2026. Figures unaudited.</p>' +
+        '</div>'
+    },
+    'tarnwood-june': {
+      doc: 'Tarnwood Logistics, Monthly Report June 2026',
+      page: 'page 4',
+      html:
+        '<div class="kb-sheet">' +
+        '<div class="kb-doc-meta"><span>Tarnwood Logistics B.V.</span><span>Monthly Report, June 2026</span><span>Page 4 of 22</span></div>' +
+        '<h4 class="kb-h">4. Trading summary</h4>' +
+        '<p>Revenue for June closed at &euro;9.86m against a budget of &euro;10.84m, 9.0% behind. Warehousing ' +
+        'held its plan. The shortfall is entirely in the transport book, where two contract customers moved ' +
+        'volume to their own fleets during the month.</p>' +
+        '<p><mark class="kb-hit">June normally gains around 2% on May as the summer schedule starts. This ' +
+        'year it fell 9%, the first time the June step has been negative in the eighteen months held on ' +
+        'file. Management reads it as contract loss rather than seasonality.</mark></p>' +
+        '<p>Fuel surcharge recovery fell to 61% of the cost increase, a third consecutive monthly decline, ' +
+        'and margin is now below the covenant headroom assumed in the April plan.</p>' +
+        '<table class="kb-figs">' +
+        '<caption>Trading summary, EUR m</caption>' +
+        '<thead><tr><th scope="col">EUR m</th><th scope="col">June</th><th scope="col">Budget</th><th scope="col">Variance</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><td>Revenue</td><td>9.86</td><td>10.84</td><td>(0.98)</td></tr>' +
+        '<tr><td>Gross profit</td><td>1.97</td><td>2.38</td><td>(0.41)</td></tr>' +
+        '<tr><td>EBITDA</td><td>0.61</td><td>0.89</td><td>(0.28)</td></tr>' +
+        '<tr><td>Surcharge recovery</td><td>61%</td><td>85%</td><td>(24pts)</td></tr>' +
+        '</tbody></table>' +
+        '<p class="kb-note">Prepared by the finance team, 4 July 2026. Figures unaudited.</p>' +
+        '</div>'
+    },
+    'portfolio-roll': {
+      doc: 'Portfolio revenue roll-up, eight companies',
+      page: 'LTM to June 2026',
+      html:
+        '<div class="kb-sheet">' +
+        '<div class="kb-doc-meta"><span>Alderhorn Capital Partners, Fund III</span><span>Revenue roll-up, LTM to June 2026</span><span>Budget FX</span></div>' +
+        '<h4 class="kb-h">Portfolio revenue, last twelve months</h4>' +
+        '<p>Built from eight company monthly reports and reconciled against eight trial balances at ' +
+        'budget FX. Each company line traces back to its own monthly report.</p>' +
+        '<table class="kb-figs">' +
+        '<caption>Revenue LTM to June 2026, EUR m</caption>' +
+        '<thead><tr><th scope="col">Company</th><th scope="col">Revenue LTM</th><th scope="col">Reconciled</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><td>Tarnwood Logistics</td><td>124.7</td><td>Yes</td></tr>' +
+        '<tr><td>Verdantia Foods</td><td>91.3</td><td>Yes</td></tr>' +
+        '<tr><td>Nordlys Packaging</td><td>63.8</td><td>Yes</td></tr>' +
+        '<tr><td>Sablefield Energy</td><td>61.4</td><td>Yes</td></tr>' +
+        '<tr><td>Fenwick Coatings</td><td>52.9</td><td>Yes</td></tr>' +
+        '<tr><td>Brakstad Marine</td><td>48.2</td><td>Yes</td></tr>' +
+        '<tr class="kb-hit-row"><td>Halcyon Dental Group</td><td>44.6</td><td>Yes, reported 2 days late</td></tr>' +
+        '<tr><td>Lumenpath Software</td><td>35.5</td><td>Yes</td></tr>' +
+        '</tbody></table>' +
+        '<p><mark class="kb-hit">Total &euro;522.4m at budget FX. One company reported two days after the ' +
+        'cut-off; its figures are included and flagged rather than estimated.</mark></p>' +
+        '<p class="kb-note">Rebuilt on every sync. Live ledgers synced 5 minutes ago. Fictional roll-up, ' +
+        'generated for this demo.</p>' +
         '</div>'
     },
     'nordlys-april': {
@@ -687,6 +790,7 @@
   };
   var activeTrigger = null;
   var closeTimer = null;
+  var popClosing = false;
 
   function popMarkup(c) {
     var rows = c.rows.map(function (r) {
@@ -722,8 +826,12 @@
     citePop.style.top = Math.round(top) + 'px';
   }
 
+  /* Like the dialog, the popover stays in the DOM for the length of its fade.
+     popClosing marks that window so a second Escape is not swallowed by a
+     layer that is already on its way out. */
   function closePop() {
-    if (citePop.hidden) { return; }
+    if (citePop.hidden || popClosing) { return; }
+    popClosing = true;
     citePop.classList.remove('is-open');
     if (citePop.contains(document.activeElement) && activeTrigger && activeTrigger.focus) {
       activeTrigger.focus();
@@ -733,11 +841,21 @@
     }
     activeTrigger = null;
     window.clearTimeout(closeTimer);
-    closeTimer = window.setTimeout(function () { citePop.hidden = true; }, 200);
+    var finish = function () {
+      closeTimer = null;
+      popClosing = false;
+      citePop.hidden = true;
+    };
+    if (reduceMotion) {
+      finish();
+    } else {
+      closeTimer = window.setTimeout(finish, 200);
+    }
   }
 
   function openPop(anchor, content) {
     window.clearTimeout(closeTimer);
+    popClosing = false;
     citePop.innerHTML = popMarkup(content);
     citePop.hidden = false;
     positionPop(anchor);
@@ -766,13 +884,30 @@
         ['Exceptions', '1 company reported 2 days late']
       ],
       foot: 'Fictional roll-up, generated for this demo.',
-      doc: 'exact-ledger'
+      doc: 'portfolio-roll'
     };
   }
 
-  /* The nearest document template for whichever company is on screen. */
-  function docForCurrent() {
-    return current === 'nordlys' ? 'nordlys-april' : 'verdantia-june';
+  /* The company's own monthly report, or nothing. A citation must never open
+     another company's document, so a company without a template here simply
+     gets no "open in knowledge base" action. */
+  var COMPANY_MONTHLY = {
+    verdantia: 'verdantia-june',
+    fenwick: 'fenwick-june',
+    tarnwood: 'tarnwood-june'
+  };
+  /* Those three templates are all the June 2026 report, so a citation about
+     any other month must not open one either. */
+  var MONTHLY_DOC_MONTH = 'Jun';
+  var MONTHLY_DOC_YEAR = 2026;
+
+  function monthlyDocForCurrent() {
+    return COMPANY_MONTHLY[current] || null;
+  }
+
+  function monthlyDocFor(d) {
+    if (d.month !== MONTHLY_DOC_MONTH || d.year !== MONTHLY_DOC_YEAR) { return null; }
+    return monthlyDocForCurrent();
   }
 
   function companyRevenueCite() {
@@ -783,13 +918,13 @@
       desc: 'Revenue year to date, ' + co.name + ', six months to June 2026.',
       rows: [
         ['Source', co.name + ', Monthly Report June 2026', true],
-        ['Location', 'Page 2, revenue by segment'],
+        ['Location', 'Page 4, trading summary'],
         ['Cross-check', 'Trial balance June 2026, accounts 8000 to 8090'],
         ['Ingested', '6 July 2026, 07:12 CET'],
         ['Edits', 'None']
       ],
       foot: 'Fictional document, generated for this demo.',
-      doc: docForCurrent()
+      doc: monthlyDocForCurrent()
     };
   }
 
@@ -807,13 +942,13 @@
             (variance >= 0 ? '+' : '') + variance.toFixed(1) + '%.',
       rows: [
         ['Source', co.name + ', Monthly Report ' + month + ' ' + d.year, true],
-        ['Location', 'Page 2, revenue by segment'],
+        ['Location', 'Page 4, trading summary'],
         ['Cross-check', 'Trial balance ' + month + ' ' + d.year],
         ['Ingested', '6 ' + nextMonth + ' ' + nextYear + ', 07:12 CET'],
         ['Edits', 'None']
       ],
       foot: 'Fictional document, generated for this demo.',
-      doc: docForCurrent()
+      doc: monthlyDocFor(d)
     };
   }
 
@@ -838,7 +973,8 @@
         ['Rebuilt', 'Last night, 02:10 CET']
       ],
       foot: 'Fictional forecast, generated for this demo.',
-      doc: 'exact-ledger'
+      /* The ledger extract is Verdantia's own Exact Online account. */
+      doc: current === 'verdantia' ? 'exact-ledger' : null
     };
   }
 
@@ -879,17 +1015,26 @@
     openPop(pt, pointCite(pt));
   });
 
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') { return; }
-    if (kbOverlay && !kbOverlay.hidden) { closeKb(); return; }
-    if (!citePop.hidden) {
-      var back = activeTrigger;
-      closePop();
-      if (back && back.focus) { back.focus(); }
-    }
+  registerEscapeLayer(40, function () {
+    /* Already fading out: this press belongs to the layer underneath. */
+    if (!kbOverlay || kbOverlay.hidden || kbClosing) { return false; }
+    closeKb();
+    return true;
+  });
+
+  registerEscapeLayer(30, function () {
+    if (citePop.hidden || popClosing) { return false; }
+    var back = activeTrigger;
+    closePop();
+    if (back && back.focus) { back.focus(); }
+    return true;
   });
 
   document.addEventListener('click', function (e) {
+    /* A click that started inside the dialog belongs to the dialog, including
+       the close button, whose own handler may already have hidden the overlay
+       by the time this runs under reduced motion. */
+    if (kbOverlay && kbOverlay.contains(e.target)) { return; }
     if (kbOverlay && !kbOverlay.hidden) { return; }
     if (!citePop.hidden && !app.contains(e.target)) { closePop(); }
   });
@@ -908,11 +1053,13 @@
   var kbClose = document.getElementById('kbClose');
   var kbOpener = null;
   var kbHideTimer = null;
+  var kbClosing = false;
 
   function openKb(id, opener) {
     var d = id ? KB_DOCS[id] : null;
     if (!kbOverlay || !d) { return; }
     window.clearTimeout(kbHideTimer);
+    kbClosing = false;
     kbOpener = opener || null;
     kbDocEl.textContent = d.doc;
     kbPageEl.textContent = d.page;
@@ -926,18 +1073,28 @@
     });
   }
 
+  /* The dialog is only really gone once it is hidden. Unlocking scroll or
+     handing focus back while it is still on screen with aria-modal set leaves
+     the page briefly claiming two competing contexts, so both wait for the
+     hide, whether that is immediate or after the fade. */
   function closeKb() {
-    if (!kbOverlay || kbOverlay.hidden) { return; }
+    if (!kbOverlay || kbOverlay.hidden || kbClosing) { return; }
+    kbClosing = true;
     kbOverlay.classList.remove('is-open');
-    document.body.classList.remove('kb-open');
     var back = kbOpener;
     kbOpener = null;
-    if (reduceMotion) {
+    var finish = function () {
+      kbHideTimer = null;
+      kbClosing = false;
       kbOverlay.hidden = true;
+      document.body.classList.remove('kb-open');
+      if (back && back.focus && document.contains(back)) { back.focus(); }
+    };
+    if (reduceMotion) {
+      finish();
     } else {
-      kbHideTimer = window.setTimeout(function () { kbOverlay.hidden = true; }, 180);
+      kbHideTimer = window.setTimeout(finish, 180);
     }
-    if (back && back.focus && document.contains(back)) { back.focus(); }
   }
 
   if (kbOverlay && kbModal) {
@@ -1164,15 +1321,15 @@
       if (activeChip && activeChip.focus) { activeChip.focus(); }
     });
 
-    var askBlock = document.getElementById('askBlock');
-    if (askBlock) {
-      askBlock.addEventListener('keydown', function (e) {
-        if (e.key !== 'Escape' || askAnswer.hidden) { return; }
-        var wasInside = askAnswer.contains(document.activeElement);
-        hideAnswer();
-        if (wasInside && activeChip && activeChip.focus) { activeChip.focus(); }
-      });
-    }
+    /* Below the dialog and the citation popover: an Escape pressed inside the
+       answer while either of those is open belongs to them, not to this. */
+    registerEscapeLayer(20, function () {
+      if (askAnswer.hidden) { return false; }
+      var wasInside = askAnswer.contains(document.activeElement);
+      hideAnswer();
+      if (wasInside && activeChip && activeChip.focus) { activeChip.focus(); }
+      return true;
+    });
   }
 
   /* --- Init --------------------------------------------------------------- */
