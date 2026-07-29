@@ -69,13 +69,33 @@
   var VB_H = 264;
   var CORE_Y = 132;
 
-  function srcY(i) {
+  /* Pre measurement fallback. Even spacing down the left edge: only correct
+     while the real badge positions have not been measured yet. */
+  function fallbackSrcY(i) {
     return i === CAPTION_SRC ? 252 : 12 + i * 30;
   }
 
-  function inPath(i) {
-    var y = srcY(i);
+  /* The badges sit in a two column grid, so a source index says nothing about
+     its row. `anchors` holds the 9 measured Y positions (8 badges, then the
+     caption line) in viewBox units. Both badges of one row share a Y. */
+  function srcY(i, anchors) {
+    var y = anchors ? anchors[i] : null;
+    return typeof y === 'number' && isFinite(y) ? y : fallbackSrcY(i);
+  }
+
+  function inPath(i, anchors) {
+    var y = srcY(i, anchors);
     return 'M0 ' + y + ' C 42 ' + y + ' 58 ' + CORE_Y + ' ' + VB_W + ' ' + CORE_Y;
+  }
+
+  /* Centre of `el` in viewBox units. The connector svg carries
+     preserveAspectRatio="none", so its own box maps linearly onto 0..VB_H. */
+  function toViewBoxY(el, box) {
+    var r = el.getBoundingClientRect();
+    var y = ((r.top + r.height / 2) - box.top) / box.height * VB_H;
+    if (y < 1) { y = 1; }
+    if (y > VB_H - 1) { y = VB_H - 1; }
+    return Math.round(y * 100) / 100;
   }
 
   var OUT_PATHS = [
@@ -185,6 +205,7 @@
     return h('div', { className: 'hf-link hf-link--' + props.dir, 'aria-hidden': 'true' },
       h('svg', {
         className: 'hf-link-svg',
+        ref: props.svgRef,
         viewBox: '0 0 ' + VB_W + ' ' + VB_H,
         preserveAspectRatio: 'none',
         focusable: 'false'
@@ -206,6 +227,12 @@
 
   function HeroFlow() {
     var rootRef = useRef(null);
+    var inSvgRef = useRef(null);
+    var anchorsRef = useRef(null);
+
+    var anchorState = useState(null);
+    var anchors = anchorState[0];
+    var setAnchors = anchorState[1];
 
     var beatState = useState(-1);
     var beat = beatState[0];
@@ -237,11 +264,76 @@
     var onScreen = onScreenState[0];
     var setOnScreen = onScreenState[1];
 
-    var hiddenState = useState(false);
+    /* A tab opened in the background starts hidden, so read the real value. */
+    var hiddenState = useState(function () { return !!document.hidden; });
     var docHidden = hiddenState[0];
     var setDocHidden = hiddenState[1];
 
     var running = !REDUCE && onScreen && !docHidden;
+
+    /* Measure where the badges and the caption really sit, so every in path
+       starts on the element that fires it. Runs on mount, on a debounced
+       resize, and whenever the flow reflows (font swap, container change). */
+    useEffect(function () {
+      var raf = 0;
+      var debounce = 0;
+
+      var measure = function () {
+        var root = rootRef.current;
+        var svg = inSvgRef.current;
+        if (!root || !svg) { return; }
+        /* Under 900px the CSS sets .hf-link to display none and the zones
+           stack, so there is no flow layout to measure against. */
+        if (!svg.getClientRects().length) { return; }
+        var box = svg.getBoundingClientRect();
+        if (!(box.height > 0)) { return; }
+
+        var chips = root.querySelectorAll('.hf-chip');
+        var caption = root.querySelector('.hf-caption');
+        if (chips.length !== SOURCES.length || !caption) { return; }
+
+        var next = [];
+        var i;
+        for (i = 0; i < chips.length; i++) {
+          next.push(toViewBoxY(chips[i], box));
+        }
+        next.push(toViewBoxY(caption, box));
+
+        var prevAnchors = anchorsRef.current;
+        var same = !!prevAnchors && prevAnchors.length === next.length;
+        if (same) {
+          for (i = 0; i < next.length; i++) {
+            if (prevAnchors[i] !== next[i]) { same = false; break; }
+          }
+        }
+        if (same) { return; }
+        anchorsRef.current = next;
+        setAnchors(next);
+      };
+
+      var schedule = function () {
+        window.clearTimeout(debounce);
+        debounce = window.setTimeout(measure, 120);
+      };
+
+      measure();
+      /* One more pass after the next frame, for layout that settles late. */
+      raf = window.requestAnimationFrame(measure);
+
+      window.addEventListener('resize', schedule);
+      var ro = null;
+      if (typeof window.ResizeObserver === 'function' && rootRef.current) {
+        ro = new window.ResizeObserver(schedule);
+        ro.observe(rootRef.current);
+      }
+
+      return function () {
+        window.cancelAnimationFrame(raf);
+        window.clearTimeout(debounce);
+        window.removeEventListener('resize', schedule);
+        if (ro) { ro.disconnect(); }
+      };
+    }, []);
 
     /* Pause off screen and in a background tab. */
     useEffect(function () {
@@ -270,9 +362,13 @@
       return function () { window.clearInterval(t); };
     }, [running]);
 
-    /* One beat: packet travels in, core pulses, packet travels out, event lands. */
+    /* One beat: packet travels in, core pulses, packet travels out, event lands.
+       Paused means paused: the timeouts are dropped and the beat is reset, so
+       nothing lands behind a hidden tab and nothing is left in flight. */
     useEffect(function () {
-      if (REDUCE || beat < 0) { return; }
+      if (REDUCE) { return; }
+      if (!running) { setPhase(0); return; }
+      if (beat < 0) { return; }
       setPhase(1);
       var t1 = window.setTimeout(function () { setPhase(2); }, TRAVEL_IN_MS);
       var t2 = window.setTimeout(function () {
@@ -285,7 +381,7 @@
         window.clearTimeout(t2);
         window.clearTimeout(t3);
       };
-    }, [beat]);
+    }, [beat, running]);
 
     /* An event lands: feed row on top, sparkline reacts. */
     useEffect(function () {
@@ -390,11 +486,17 @@
       )
     );
 
+    /* Nine in paths: one per badge, then the caption line. */
+    var inPaths = [];
+    for (var pi = 0; pi < SOURCES.length; pi++) { inPaths.push(inPath(pi, anchors)); }
+    inPaths.push(inPath(CAPTION_SRC, anchors));
+
     return h('div', { className: 'hf', ref: rootRef },
       sourcesZone,
       h(Connector, {
         dir: 'in',
-        paths: [inPath(0), inPath(1), inPath(2), inPath(3), inPath(4), inPath(5), inPath(6), inPath(7), inPath(CAPTION_SRC)],
+        svgRef: inSvgRef,
+        paths: inPaths,
         packet: inPacket,
         beat: beat
       }),
