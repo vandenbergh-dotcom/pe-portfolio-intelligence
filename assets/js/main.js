@@ -295,8 +295,9 @@
 
   var MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-  /* Ask the portfolio: four canned questions with cited, fictional answers.
-     Row shape: [key, value, kind] where kind is 'doc', 'live' or omitted. */
+  /* Ask the knowledge base: four canned questions with cited, fictional answers.
+     Row shape: [key, value, kind, doc] where kind is 'doc', 'live' or omitted,
+     and doc is a key into KB_DOCS that makes the row open the source itself. */
   var ASKS = [
     {
       chip: 'Which companies are behind on working capital?',
@@ -306,8 +307,8 @@
               'against a 48 day plan and two customers at 24% of revenue now past terms. Together the ' +
               'three hold €4.6m more working capital than the June budget carried.',
       rows: [
-        ['Live ledger', 'Exact Online receivables, 3 companies, synced this morning 06:40', 'live'],
-        ['Document', 'Fenwick Coatings, Monthly Report June 2026, page 4', 'doc'],
+        ['Live ledger', 'Exact Online receivables, 3 companies, synced 5 minutes ago', 'live', 'exact-ledger'],
+        ['Document', 'Fenwick Coatings, Monthly Report June 2026, page 4', 'doc', 'verdantia-june'],
         ['Cross-check', 'Trial balances June 2026, accounts 1300 to 1390']
       ]
     },
@@ -319,7 +320,7 @@
               'bridge, which costs about €0.4m of full year EBITDA on the same volume. The commitment ' +
               'is still open in the tracker, two cycles on.',
       rows: [
-        ['Document', 'Verdantia Foods, board minutes 14 April 2026, page 3', 'doc'],
+        ['Document', 'Verdantia Foods, Monthly Report June 2026, page 4', 'doc', 'verdantia-june'],
         ['Live transcript', 'Meeting transcription feed, management call 9 July 2026, 14:22', 'live'],
         ['Commitment', 'Open since 14 April, promised versus delivered: not delivered']
       ]
@@ -332,9 +333,9 @@
               'Kestrel Metals BV, which is a creditor in both ledgers. A 10% move in the aluminium price ' +
               'is worth roughly €1.1m across the two, and neither is covered beyond December.',
       rows: [
-        ['Live ledgers', 'Exact Online and AFAS purchase ledgers, synced this morning 06:40', 'live'],
+        ['Live ledgers', 'Exact Online and AFAS purchase ledgers, synced 5 minutes ago', 'live', 'exact-ledger'],
         ['Supplier overlap', 'Kestrel Metals BV, top 10 creditor at both companies'],
-        ['Document', 'Nordlys Packaging, board pack April 2026, page 6', 'doc']
+        ['Document', 'Nordlys Packaging, board pack April 2026, page 6', 'doc', 'nordlys-april']
       ]
     },
     {
@@ -346,11 +347,99 @@
               'flagged.',
       rows: [
         ['Pattern model', '18 months of monthly actuals, 8 companies'],
-        ['Live ledger', 'Twinfield revenue postings, synced this morning 06:40', 'live'],
-        ['Document', 'Tarnwood Logistics, Monthly Report June 2026, page 2', 'doc']
+        ['Live ledger', 'Twinfield revenue postings, synced 5 minutes ago', 'live', 'exact-ledger'],
+        ['Document', 'Tarnwood Logistics, Monthly Report June 2026, page 2', 'doc', 'verdantia-june']
       ]
     }
   ];
+
+  /* ----------------------------------------------------------------------
+     Knowledge base: the documents and the live system view behind the
+     citations. Three templates, every word of them invented.
+     ---------------------------------------------------------------------- */
+  var KB_DOCS = {
+    'verdantia-june': {
+      doc: 'Verdantia Foods, Monthly Report June 2026',
+      page: 'page 4',
+      html:
+        '<div class="kb-sheet">' +
+        '<div class="kb-doc-meta"><span>Verdantia Foods B.V.</span><span>Monthly Report, June 2026</span><span>Page 4 of 31</span></div>' +
+        '<h4 class="kb-h">4. Trading summary</h4>' +
+        '<p>Revenue for June closed at &euro;7.62m against a budget of &euro;7.94m, 4.0% behind. The shortfall ' +
+        'sits in the retail channel, where volumes held but average selling price came in 3.8% below plan. ' +
+        'Foodservice was in line and the export book was marginally ahead.</p>' +
+        '<p><mark class="kb-hit">The price increases committed to the board in April, worth roughly 90 basis ' +
+        'points of margin in the second half, were not implemented in June. After customer consultation they ' +
+        'are now scheduled to land in August. No revised margin bridge is attached to this report.</mark></p>' +
+        '<p>Working capital absorbed a further &euro;0.6m in the month. Debtor days rose to 52 from 45 at the ' +
+        'end of April, with two national accounts extending their payment runs.</p>' +
+        '<table class="kb-figs">' +
+        '<caption>Trading summary, EUR m</caption>' +
+        '<thead><tr><th scope="col">EUR m</th><th scope="col">June</th><th scope="col">Budget</th><th scope="col">Variance</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><td>Revenue</td><td>7.62</td><td>7.94</td><td>(0.32)</td></tr>' +
+        '<tr><td>Gross profit</td><td>2.29</td><td>2.46</td><td>(0.17)</td></tr>' +
+        '<tr><td>EBITDA</td><td>0.87</td><td>0.95</td><td>(0.08)</td></tr>' +
+        '<tr><td>Net debt</td><td>18.40</td><td>17.90</td><td>(0.50)</td></tr>' +
+        '</tbody></table>' +
+        '<p class="kb-note">Prepared by the finance team, 4 July 2026. Figures unaudited.</p>' +
+        '</div>'
+    },
+    'nordlys-april': {
+      doc: 'Nordlys Packaging, board pack April 2026',
+      page: 'page 6',
+      html:
+        '<div class="kb-sheet">' +
+        '<div class="kb-doc-meta"><span>Nordlys Packaging AS</span><span>Board pack, April 2026</span><span>Page 6 of 24</span></div>' +
+        '<h4 class="kb-h">6. Volume outlook and the beverage line</h4>' +
+        '<p>The new 33cl line reached 71% of design speed in April and is expected to hold design speed from ' +
+        'September. Waste fell to 3.2% from 4.1%, which carries most of the 140 basis point margin improvement ' +
+        'reported in section 3.</p>' +
+        '<p><mark class="kb-hit">The full year plan assumes beverage volumes flat against 2025 and list prices ' +
+        'held through the November customer negotiation. Management does not currently see a competitor able ' +
+        'to serve the 33cl format at comparable weight before 2027.</mark></p>' +
+        '<p>Energy remains around a fifth of the cost base and is contracted to the end of this winter. Recycled ' +
+        'content requirements tighten from January, and the capital needed is under review.</p>' +
+        '<table class="kb-figs">' +
+        '<caption>Beverage segment, volume and price</caption>' +
+        '<thead><tr><th scope="col">Metric</th><th scope="col">April</th><th scope="col">Plan</th><th scope="col">Prior year</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><td>Volume, m units</td><td>41.2</td><td>41.0</td><td>41.4</td></tr>' +
+        '<tr><td>Price index</td><td>104.1</td><td>104.0</td><td>100.0</td></tr>' +
+        '<tr><td>Waste rate</td><td>3.2%</td><td>3.6%</td><td>4.1%</td></tr>' +
+        '<tr><td>Line speed, % design</td><td>71%</td><td>68%</td><td>n/a</td></tr>' +
+        '</tbody></table>' +
+        '<p class="kb-note">Circulated to the board on 21 April 2026. Volume assumption unchanged since January.</p>' +
+        '</div>'
+    },
+    'exact-ledger': {
+      doc: 'Exact Online, general ledger extract',
+      page: 'live view',
+      html:
+        '<div class="kb-sys">' +
+        '<div class="kb-sys-bar">' +
+        '<span class="kb-sys-app">Exact Online</span>' +
+        '<span class="kb-sys-path">Verdantia Foods B.V. &middot; 8000 Revenue, retail &middot; June 2026</span>' +
+        '<span class="kb-sys-live"><i aria-hidden="true"></i> Live, read only</span>' +
+        '</div>' +
+        '<div class="kb-scroll">' +
+        '<table class="kb-ledger">' +
+        '<caption>General ledger lines, account 8000</caption>' +
+        '<thead><tr><th scope="col">Date</th><th scope="col">Entry</th><th scope="col">Description</th><th scope="col">EUR</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><td>2026-06-08</td><td>VK-26-1141</td><td>Retail invoicing, week 23</td><td>1,842,110</td></tr>' +
+        '<tr><td>2026-06-15</td><td>VK-26-1168</td><td>Retail invoicing, week 24</td><td>1,776,940</td></tr>' +
+        '<tr class="kb-hit-row"><td>2026-06-22</td><td>VK-26-1193</td><td>Retail invoicing, week 25, price list unchanged</td><td>1,701,455</td></tr>' +
+        '<tr><td>2026-06-29</td><td>VK-26-1216</td><td>Retail invoicing, week 26</td><td>1,908,320</td></tr>' +
+        '<tr><td>2026-06-30</td><td>MB-26-0304</td><td>Rebate accrual, national accounts</td><td>(511,700)</td></tr>' +
+        '<tr><td>2026-06-30</td><td>MB-26-0305</td><td>Cut-off, goods despatched not invoiced</td><td>904,215</td></tr>' +
+        '</tbody></table>' +
+        '</div>' +
+        '<p class="kb-note">Read-only connection. 412 lines posted in June, 6 shown. Synced 5 minutes ago. ' +
+        'The highlighted line is the week the June price list should have moved.</p>' +
+        '</div>'
+    }
+  };
 
   var app = document.getElementById('app');
   if (!app) { return; }
@@ -369,6 +458,7 @@
   var current = 'verdantia';
   var range = 6;
   var seriesCache = {};
+  var forecastCache = {};
 
   /* --- Deterministic fictional series ------------------------------------ */
   function rng(seed) {
@@ -404,46 +494,130 @@
 
   function euro(n) { return '€' + n.toFixed(2) + 'm'; }
 
+  /* The FY latest estimate, spread evenly over twelve months. This is what the
+     forecast line walks towards, so the chart and the metric agree. */
+  function fyRunRate(id) {
+    var metrics = COMPANIES[id].metrics;
+    for (var i = 0; i < metrics.length; i++) {
+      if (metrics[i].label === 'FY latest estimate') {
+        var n = parseFloat(metrics[i].value.replace(/[^0-9.]/g, ''));
+        if (!isNaN(n) && n > 0) { return n / 12; }
+      }
+    }
+    return null;
+  }
+
+  /* Three forecast months past the last actual, walking from the last actual
+     towards the run-rate implied by the latest estimate. Deterministic. */
+  function buildForecast(id) {
+    if (forecastCache[id]) { return forecastCache[id]; }
+    var cfg = COMPANIES[id].chart;
+    var actuals = buildSeries(id);
+    var last = actuals[actuals.length - 1];
+    var target = fyRunRate(id);
+    if (target === null) { target = last.rev; }
+    /* Keep the walk credible: never more than a 12% move off the last actual. */
+    target = Math.max(last.rev * 0.88, Math.min(last.rev * 1.12, target));
+    var lastSeason = 1 + cfg.season * Math.sin(((17 + cfg.phase) / 12) * Math.PI * 2);
+    var rand = rng(cfg.seed + 101);
+    var out = [];
+    for (var k = 1; k <= 3; k++) {
+      var idx = 17 + k;
+      var season = 1 + cfg.season * Math.sin(((idx + cfg.phase) / 12) * Math.PI * 2);
+      var walk = last.rev + (target - last.rev) * (k / 3);
+      var v = walk * (season / lastSeason) * (1 + 0.012 * (rand() * 2 - 1));
+      out.push({
+        i: idx,
+        fc: true,
+        month: MONTH_NAMES[idx % 12],
+        year: 2025 + Math.floor(idx / 12),
+        rev: Math.round(v * 100) / 100,
+        bud: null
+      });
+    }
+    forecastCache[id] = out;
+    return out;
+  }
+
   /* --- Chart ------------------------------------------------------------- */
   function renderChart() {
-    var data = buildSeries(current).slice(18 - range);
-    var W = 680, H = 210, padL = 36, padR = 6, padT = 10, padB = 26;
+    var actuals = buildSeries(current).slice(18 - range);
+    var forecast = buildForecast(current);
+    var pts = actuals.concat(forecast);
+    var W = 680, H = 214, padL = 36, padR = 12, padT = 18, padB = 26;
     var plotW = W - padL - padR;
     var plotH = H - padT - padB;
-    var max = 0;
-    data.forEach(function (d) { max = Math.max(max, d.rev, d.bud); });
-    max = max * 1.14;
-    var slot = plotW / data.length;
-    var bw = Math.min(slot * 0.6, 46);
-    var y = function (v) { return padT + plotH - (v / max) * plotH; };
+    /* A line chart reads better on a fitted scale than on a zero baseline, so
+       the axis is banded around the data and every gridline is labelled. */
+    var hi = 0;
+    var lo = Infinity;
+    pts.forEach(function (d) {
+      hi = Math.max(hi, d.rev, d.bud === null ? 0 : d.bud);
+      lo = Math.min(lo, d.rev, d.bud === null ? Infinity : d.bud);
+    });
+    var top = hi * 1.05;
+    var floor = Math.max(0, lo - (top - lo) * 0.45);
+    var span = top - floor || 1;
+    var slot = plotW / pts.length;
+    var cx = function (k) { return padL + slot * k + slot / 2; };
+    var y = function (v) { return padT + plotH - ((v - floor) / span) * plotH; };
+    var split = padL + slot * actuals.length;
 
     var svg = ['<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="group" aria-labelledby="chartCaption">'];
 
     for (var g = 0; g <= 4; g++) {
-      var gv = (max / 4) * g;
+      var gv = floor + (span / 4) * g;
       var gy = y(gv);
       svg.push('<line class="gridline" x1="' + padL + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + gy.toFixed(1) + '"/>');
-      svg.push('<text class="axis" x="' + (padL - 7) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end">' + gv.toFixed(0) + '</text>');
+      svg.push('<text class="axis" x="' + (padL - 7) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end">' + gv.toFixed(1) + '</text>');
     }
 
-    data.forEach(function (d, k) {
-      var cx = padL + slot * k + slot / 2;
-      var x = cx - bw / 2;
-      var top = y(d.rev);
-      var miss = d.rev < d.bud;
-      var label = d.month + ' ' + String(d.year).slice(2) + ', revenue ' + euro(d.rev) +
-                  ', budget ' + euro(d.bud) + '. Activate for the source of this number.';
+    /* The forecast band, marked off from the reported months. */
+    svg.push('<rect class="fc-band" x="' + split.toFixed(1) + '" y="' + padT + '" width="' +
+             (W - padR - split).toFixed(1) + '" height="' + plotH + '"/>');
+    svg.push('<line class="fc-split" x1="' + split.toFixed(1) + '" y1="' + padT + '" x2="' +
+             split.toFixed(1) + '" y2="' + (padT + plotH) + '"/>');
+    svg.push('<text class="fc-label" x="' + ((split + W - padR) / 2).toFixed(1) + '" y="12" text-anchor="middle">forecast</text>');
+
+    /* Budget, a thin reference line under the reported months only. */
+    var budPath = actuals.map(function (d, k) {
+      return (k === 0 ? 'M' : 'L') + cx(k).toFixed(1) + ' ' + y(d.bud).toFixed(1);
+    }).join(' ');
+    svg.push('<path class="bud-line" d="' + budPath + '"/>');
+
+    /* Revenue actuals, solid. */
+    var revPath = actuals.map(function (d, k) {
+      return (k === 0 ? 'M' : 'L') + cx(k).toFixed(1) + ' ' + y(d.rev).toFixed(1);
+    }).join(' ');
+    svg.push('<path class="rev-line" d="' + revPath + '"/>');
+
+    /* Forecast, dashed, hung off the last reported month. */
+    var fcPath = 'M' + cx(actuals.length - 1).toFixed(1) + ' ' + y(actuals[actuals.length - 1].rev).toFixed(1);
+    forecast.forEach(function (d, k) {
+      fcPath += ' L' + cx(actuals.length + k).toFixed(1) + ' ' + y(d.rev).toFixed(1);
+    });
+    svg.push('<path class="fc-line" d="' + fcPath + '"/>');
+
+    pts.forEach(function (d, k) {
+      var px = cx(k);
+      var py = y(d.rev);
+      var miss = !d.fc && d.rev < d.bud;
+      var cls = 'pt' + (d.fc ? ' pt--fc' : (miss ? ' pt--miss' : ''));
+      var label = d.fc
+        ? d.month + ' ' + String(d.year).slice(2) + ', forecast revenue ' + euro(d.rev) +
+          ', no budget phased yet. Activate for the source of this number.'
+        : d.month + ' ' + String(d.year).slice(2) + ', revenue ' + euro(d.rev) +
+          ', budget ' + euro(d.bud) + '. Activate for the source of this number.';
       svg.push(
-        '<rect class="bar" data-i="' + d.i + '" tabindex="0" role="button" aria-label="' + label + '" ' +
-        'x="' + x.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" ' +
-        'height="' + Math.max(1, padT + plotH - top).toFixed(1) + '" rx="2.5" ' +
-        'fill="' + (miss ? '#bc3126' : '#2c3d55') + '"/>'
+        '<g class="' + cls + '" data-i="' + d.i + '" data-fc="' + (d.fc ? '1' : '0') + '" ' +
+        'tabindex="0" role="button" aria-label="' + label + '">' +
+        '<circle class="pt-hit" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="11"/>' +
+        '<circle class="pt-dot" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="4"/>' +
+        '</g>'
       );
-      svg.push('<line class="budget-tick" x1="' + (x - 3).toFixed(1) + '" y1="' + y(d.bud).toFixed(1) +
-               '" x2="' + (x + bw + 3).toFixed(1) + '" y2="' + y(d.bud).toFixed(1) + '"/>');
-      var showLabel = range === 6 || k % 3 === 0;
+      var showLabel = range === 6 ? true : (d.fc ? k === pts.length - 1 : k % 3 === 0);
       if (showLabel) {
-        svg.push('<text class="axis" x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' +
+        svg.push('<text class="axis" x="' + px.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' +
                  d.month + (range === 18 ? " '" + String(d.year).slice(2) : '') + '</text>');
       }
     });
@@ -451,7 +625,7 @@
     svg.push('</svg>');
     chartHost.innerHTML = svg.join('');
     if (rangeLabel) {
-      rangeLabel.textContent = 'Last ' + range + ' months, €m';
+      rangeLabel.textContent = 'Last ' + range + ' months plus 3 forecast, €m';
     }
   }
 
@@ -475,6 +649,7 @@
       return '<li>' + q + '</li>';
     }).join('');
 
+    renderBriefing();
     renderChart();
   }
 
@@ -518,11 +693,16 @@
       return '<div class="cp-row"><span class="k">' + r[0] + '</span>' +
              '<span class="v' + (r[2] ? ' cp-doc' : '') + '">' + r[1] + '</span></div>';
     }).join('');
+    var action = c.doc && KB_DOCS[c.doc]
+      ? '<button type="button" class="cp-open" data-doc="' + c.doc + '">' +
+        'Open in knowledge base<span class="cp-open-arrow" aria-hidden="true">&rarr;</span></button>'
+      : '';
     return '<div class="cp-head"><span aria-hidden="true">&#9679;</span> Where this number comes from' +
            '<button type="button" class="cp-close" aria-label="Close">&times;</button></div>' +
            '<div class="cp-value">' + c.value + '</div>' +
            '<div class="cp-desc">' + c.desc + '</div>' +
            '<div class="cp-rows">' + rows + '</div>' +
+           action +
            '<div class="cp-foot">' + c.foot + '</div>';
   }
 
@@ -582,11 +762,17 @@
         ['Built from', '8 company monthly reports', true],
         ['Reconciled', 'Against 8 trial balances'],
         ['FX', 'Budget rate, fixed for the year'],
-        ['Refreshed', '9 July 2026, 06:40 CET'],
+        ['Refreshed', 'Live ledgers, synced 5 minutes ago'],
         ['Exceptions', '1 company reported 2 days late']
       ],
-      foot: 'Fictional roll-up, generated for this demo.'
+      foot: 'Fictional roll-up, generated for this demo.',
+      doc: 'exact-ledger'
     };
+  }
+
+  /* The nearest document template for whichever company is on screen. */
+  function docForCurrent() {
+    return current === 'nordlys' ? 'nordlys-april' : 'verdantia-june';
   }
 
   function companyRevenueCite() {
@@ -602,7 +788,8 @@
         ['Ingested', '6 July 2026, 07:12 CET'],
         ['Edits', 'None']
       ],
-      foot: 'Fictional document, generated for this demo.'
+      foot: 'Fictional document, generated for this demo.',
+      doc: docForCurrent()
     };
   }
 
@@ -625,7 +812,33 @@
         ['Ingested', '6 ' + nextMonth + ' ' + nextYear + ', 07:12 CET'],
         ['Edits', 'None']
       ],
-      foot: 'Fictional document, generated for this demo.'
+      foot: 'Fictional document, generated for this demo.',
+      doc: docForCurrent()
+    };
+  }
+
+  function forecastCite(index) {
+    var co = COMPANIES[current];
+    var forecast = buildForecast(current);
+    var d = null;
+    for (var i = 0; i < forecast.length; i++) {
+      if (forecast[i].i === index) { d = forecast[i]; }
+    }
+    if (!d) { return companyRevenueCite(); }
+    var fy = co.metrics[co.metrics.length - 1];
+    return {
+      value: euro(d.rev),
+      desc: 'Forecast revenue, ' + FULL_MONTHS[d.month] + ' ' + d.year +
+            '. Not reported yet, and no budget phased against it.',
+      rows: [
+        ['Model', 'FY forecast, rebuilt nightly from pipeline and run-rate', true],
+        ['Live inputs', 'Salesforce pipeline and Exact Online run-rate, synced 5 minutes ago'],
+        ['Basis', '18 months of actuals, seasonality and committed price actions'],
+        ['Anchored to', fy.label + ' ' + fy.value + ', ' + fy.note.toLowerCase()],
+        ['Rebuilt', 'Last night, 02:10 CET']
+      ],
+      foot: 'Fictional forecast, generated for this demo.',
+      doc: 'exact-ledger'
     };
   }
 
@@ -638,15 +851,21 @@
     openPop(el, kind === 'portfolio-revenue' ? portfolioCite() : companyRevenueCite());
   }
 
+  function pointCite(pt) {
+    var idx = parseInt(pt.getAttribute('data-i'), 10);
+    return pt.getAttribute('data-fc') === '1' ? forecastCite(idx) : monthCite(idx);
+  }
+
   app.addEventListener('click', function (e) {
+    var kbBtn = e.target.closest ? e.target.closest('.cp-open, .cp-doclink') : null;
+    if (kbBtn) { openKb(kbBtn.getAttribute('data-doc'), kbBtn); return; }
     var cite = e.target.closest ? e.target.closest('.cited') : null;
     if (cite) { handleCite(cite); return; }
     if (e.target.closest && e.target.closest('.cp-close')) { closePop(); return; }
-    var bar = e.target.classList && e.target.classList.contains('bar') ? e.target : null;
-    if (bar) {
-      var idx = parseInt(bar.getAttribute('data-i'), 10);
-      if (activeTrigger === bar && citePop.classList.contains('is-open')) { closePop(); }
-      else { openPop(bar, monthCite(idx)); }
+    var pt = e.target.closest ? e.target.closest('.pt') : null;
+    if (pt) {
+      if (activeTrigger === pt && citePop.classList.contains('is-open')) { closePop(); }
+      else { openPop(pt, pointCite(pt)); }
       return;
     }
     if (!e.target.closest || !e.target.closest('.cite-pop')) { closePop(); }
@@ -654,14 +873,16 @@
 
   app.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') { return; }
-    var bar = e.target.classList && e.target.classList.contains('bar') ? e.target : null;
-    if (!bar) { return; }
+    var pt = e.target.closest ? e.target.closest('.pt') : null;
+    if (!pt) { return; }
     e.preventDefault();
-    openPop(bar, monthCite(parseInt(bar.getAttribute('data-i'), 10)));
+    openPop(pt, pointCite(pt));
   });
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !citePop.hidden) {
+    if (e.key !== 'Escape') { return; }
+    if (kbOverlay && !kbOverlay.hidden) { closeKb(); return; }
+    if (!citePop.hidden) {
       var back = activeTrigger;
       closePop();
       if (back && back.focus) { back.focus(); }
@@ -669,6 +890,7 @@
   });
 
   document.addEventListener('click', function (e) {
+    if (kbOverlay && !kbOverlay.hidden) { return; }
     if (!citePop.hidden && !app.contains(e.target)) { closePop(); }
   });
 
@@ -676,7 +898,162 @@
     if (!citePop.hidden && activeTrigger) { positionPop(activeTrigger); }
   }, { passive: true });
 
-  /* --- Ask the portfolio: chip driven chat mock --------------------------- */
+  /* --- Knowledge base viewer: the document itself, in a modal ------------- */
+
+  var kbOverlay = document.getElementById('kbOverlay');
+  var kbModal = document.getElementById('kbModal');
+  var kbDocEl = document.getElementById('kbDoc');
+  var kbPageEl = document.getElementById('kbPage');
+  var kbBody = document.getElementById('kbBody');
+  var kbClose = document.getElementById('kbClose');
+  var kbOpener = null;
+  var kbHideTimer = null;
+
+  function openKb(id, opener) {
+    var d = id ? KB_DOCS[id] : null;
+    if (!kbOverlay || !d) { return; }
+    window.clearTimeout(kbHideTimer);
+    kbOpener = opener || null;
+    kbDocEl.textContent = d.doc;
+    kbPageEl.textContent = d.page;
+    kbBody.innerHTML = d.html;
+    kbBody.scrollTop = 0;
+    kbOverlay.hidden = false;
+    document.body.classList.add('kb-open');
+    window.requestAnimationFrame(function () {
+      kbOverlay.classList.add('is-open');
+      if (kbClose) { kbClose.focus(); }
+    });
+  }
+
+  function closeKb() {
+    if (!kbOverlay || kbOverlay.hidden) { return; }
+    kbOverlay.classList.remove('is-open');
+    document.body.classList.remove('kb-open');
+    var back = kbOpener;
+    kbOpener = null;
+    if (reduceMotion) {
+      kbOverlay.hidden = true;
+    } else {
+      kbHideTimer = window.setTimeout(function () { kbOverlay.hidden = true; }, 180);
+    }
+    if (back && back.focus && document.contains(back)) { back.focus(); }
+  }
+
+  if (kbOverlay && kbModal) {
+    kbOverlay.addEventListener('click', function (e) {
+      if (e.target === kbOverlay) { closeKb(); }
+    });
+    if (kbClose) {
+      kbClose.addEventListener('click', closeKb);
+    }
+    /* Focus stays inside the dialog until it closes. */
+    kbModal.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') { return; }
+      var f = kbModal.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+      if (!f.length) { return; }
+      var first = f[0];
+      var last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  /* --- Sixty second board briefing, for the two companies that have one --- */
+
+  var BRIEFINGS = {
+    verdantia: { src: 'assets/audio/verdantia-briefing.m4a', name: 'Verdantia Foods' },
+    nordlys: { src: 'assets/audio/nordlys-briefing.m4a', name: 'Nordlys Packaging' }
+  };
+
+  var briefing = document.getElementById('briefing');
+  var brAudio = document.getElementById('brAudio');
+  var brPlay = document.getElementById('brPlay');
+  var brBar = document.getElementById('brBar');
+  var brFill = document.getElementById('brFill');
+  var brTime = document.getElementById('brTime');
+
+  function brClock(s) {
+    if (!isFinite(s) || s < 0) { s = 0; }
+    var m = Math.floor(s / 60);
+    var sec = Math.floor(s % 60);
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+
+  function brLabel(playing) {
+    if (!brPlay) { return; }
+    var b = BRIEFINGS[current];
+    var who = b ? b.name : 'this company';
+    brPlay.setAttribute('aria-label',
+      (playing ? 'Pause' : 'Play') + ' the 60 second board briefing for ' + who);
+  }
+
+  function brTick() {
+    if (!brAudio || !brTime) { return; }
+    var dur = brAudio.duration;
+    if (!isFinite(dur) || dur <= 0) {
+      brTime.textContent = '1:00';
+      return;
+    }
+    var pct = (brAudio.currentTime / dur) * 100;
+    if (brFill) { brFill.style.width = pct.toFixed(1) + '%'; }
+    if (brBar) { brBar.setAttribute('aria-valuenow', String(Math.round(pct))); }
+    brTime.textContent = brClock(dur - brAudio.currentTime);
+  }
+
+  function brStop() {
+    if (!brAudio) { return; }
+    brAudio.pause();
+    try { brAudio.currentTime = 0; } catch (err) { /* no source loaded yet */ }
+    if (briefing) { briefing.classList.remove('is-playing'); }
+    if (brFill) { brFill.style.width = '0%'; }
+    if (brBar) { brBar.setAttribute('aria-valuenow', '0'); }
+    brLabel(false);
+    brTick();
+  }
+
+  function renderBriefing() {
+    if (!briefing || !brAudio) { return; }
+    var b = BRIEFINGS[current];
+    brStop();
+    if (!b) {
+      briefing.hidden = true;
+      return;
+    }
+    briefing.hidden = false;
+    brAudio.setAttribute('src', b.src);
+    brAudio.load();
+    brLabel(false);
+  }
+
+  if (briefing && brAudio && brPlay) {
+    brPlay.addEventListener('click', function () {
+      if (brAudio.paused) {
+        var p = brAudio.play();
+        if (p && p.catch) { p.catch(function () { /* autoplay policy or missing file */ }); }
+      } else {
+        brAudio.pause();
+      }
+    });
+    brAudio.addEventListener('play', function () {
+      briefing.classList.add('is-playing');
+      brLabel(true);
+    });
+    brAudio.addEventListener('pause', function () {
+      briefing.classList.remove('is-playing');
+      brLabel(false);
+    });
+    brAudio.addEventListener('ended', brStop);
+    brAudio.addEventListener('timeupdate', brTick);
+    brAudio.addEventListener('loadedmetadata', brTick);
+  }
+
+  /* --- Ask the knowledge base: chip driven chat mock ---------------------- */
 
   var askChips = document.getElementById('askChips');
   var askAnswer = document.getElementById('askAnswer');
@@ -697,8 +1074,11 @@
         var cls = 'v';
         if (r[2] === 'doc') { cls += ' cp-doc'; }
         if (r[2] === 'live') { cls += ' cp-live'; }
-        return '<div class="cp-row"><span class="k">' + r[0] + '</span>' +
-               '<span class="' + cls + '">' + r[1] + '</span></div>';
+        var value = r[3] && KB_DOCS[r[3]]
+          ? '<button type="button" class="' + cls + ' cp-doclink" data-doc="' + r[3] + '">' +
+            r[1] + '</button>'
+          : '<span class="' + cls + '">' + r[1] + '</span>';
+        return '<div class="cp-row"><span class="k">' + r[0] + '</span>' + value + '</div>';
       }).join('');
       return '<div class="aa-head"><span aria-hidden="true">&#9679;</span> Answer, with sources' +
              '<button type="button" class="cp-close" aria-label="Dismiss this answer">&times;</button></div>' +

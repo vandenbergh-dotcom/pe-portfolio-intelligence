@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio Intelligence · Waimakers</title>
-<meta name="description" content="Portfolio Intelligence is the cockpit for private equity investment teams. It reads every report, board pack and source system across the portfolio, flags what needs attention, and traces every number back to the document or ledger entry it came from.">
+<meta name="description" content="Portfolio Intelligence is the cockpit for private equity investment teams. It reads the source systems across the portfolio continuously, so the numbers in front of you are minutes old rather than weeks old, and every one of them traces back to the ledger entry, record or passage it came from.">
 <meta name="author" content="Waimakers">
 <meta name="theme-color" content="#f8f5f0">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Waimakers">
+<meta property="og:description" content="Portfolio numbers that are minutes old, not weeks old. Every source system across the portfolio in one cockpit, with every figure traceable to its source.">
 <meta property="og:title" content="Portfolio Intelligence · Waimakers">
-<meta property="og:description" content="Read the whole portfolio before the board meeting. Every report, board pack and source system in one cockpit, with every number traceable to its source.">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Portfolio Intelligence · Waimakers">
-<meta name="twitter:description" content="The cockpit for private equity investment teams. Every number traceable to its source document.">
+<meta name="twitter:description" content="The cockpit for private equity investment teams. Numbers minutes old, every one traceable to its source.">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1628'/%3E%3Cpath d='M2.5 24.5 L10.5 11 L15 17.5 L20.5 7.5 L29.5 24.5 Z' fill='%23ff6635'/%3E%3Cpath d='M2.5 27.5 H29.5' stroke='%23ffa67e' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
 
@@ -44,8 +44,8 @@
     <nav class="site-nav" id="siteNav" aria-label="Primary">
       <ul>
         <li><a href="#what">What it does</a></li>
-        <li><a href="#sources">Live sources</a></li>
         <li><a href="#demo">See it in action</a></li>
+        <li><a href="#sources">Live sources</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#security">Security</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -95,11 +95,11 @@
 
       <div class="hero-proof">
         <p class="claim">
-          Reading the board pack:
-          <span class="from">about 3 hours</span>
-          <span class="to"><span class="to-arrow" aria-hidden="true">&rarr;</span> about 15 minutes</span>
+          Age of the numbers in front of you:
+          <span class="from">about six weeks</span>
+          <span class="to"><span class="to-arrow" aria-hidden="true">&rarr;</span> about five minutes</span>
         </p>
-        <p class="claim-label">Same pack. Same numbers. Every claim cited.</p>
+        <p class="claim-label">Live from the source systems. Every claim cited.</p>
       </div>
     </div>
 
@@ -201,7 +201,7 @@
         <h3>Portfolio cockpit</h3>
         <p>A tile per company with a red, amber or green status and the one line behind it, above a fund level KPI strip.</p>
         <ul class="f-list">
-          <li><b>Status per company</b>, refreshed every reporting cycle</li>
+          <li><b>Status per company</b>, refreshed as the source systems move</li>
           <li><b>KPI strip</b>: revenue, EBITDA, net debt, budget coverage</li>
           <li><b>Concentration and leverage</b> risk views</li>
         </ul>
@@ -210,7 +210,7 @@
       <article class="f-card reveal" style="--d:70ms">
         <span class="f-num">02</span>
         <h3>Signals, not summaries</h3>
-        <p>It reads every report and every meeting, then tells you what it noticed. You do not have to ask the right question first.</p>
+        <p>It reads every report, every meeting and every connected system, then tells you what it noticed. You do not have to ask the right question first.</p>
         <ul class="f-list">
           <li><b>Monthly signals</b> per company, ranked by materiality</li>
           <li><b>News radar</b> tying outside events to known concerns</li>
@@ -262,7 +262,7 @@
         <ul class="f-list">
           <li><b>Board Challenger</b>: five sharp questions in one click</li>
           <li><b>Commitments tracker</b>: promised versus delivered</li>
-          <li><b>90 second audio briefing</b> per company, for the drive over</li>
+          <li><b>60 second audio briefing</b> per company, for the drive over</li>
         </ul>
       </article>
 
@@ -292,58 +292,6 @@
   </div>
 </section>
 
-<!-- ============================ LIVE SOURCES ============================ -->
-<section class="section sources" id="sources">
-  <div class="contour-bg" aria-hidden="true"></div>
-  <div class="shell">
-    <div class="section-head reveal">
-      <span class="eyebrow">Live sources</span>
-      <h2 class="h-lg">See what management sees, when they see it.</h2>
-      <p class="lede lede--wide">
-        The board pack is a summary, written weeks after the month it describes. Portfolio
-        Intelligence reads the underlying systems too, so a portfolio number drills down to the
-        ledger entry, the pipeline record or the bank line behind it.
-      </p>
-    </div>
-
-    <ol class="lag-strip reveal">
-      <li class="lag-step">
-        <span class="lag-n">01</span>
-        <span class="lag-when">30 June</span>
-        <span class="lag-what">The month closes.</span>
-      </li>
-      <li class="lag-step">
-        <span class="lag-n">02</span>
-        <span class="lag-when">Mid July</span>
-        <span class="lag-what">The pack lands.</span>
-      </li>
-      <li class="lag-step lag-step--late">
-        <span class="lag-n">03</span>
-        <span class="lag-when">Late July</span>
-        <span class="lag-what">The board reads numbers that are six weeks old.</span>
-      </li>
-    </ol>
-
-    <p class="lag-contrast reveal" style="--d:60ms">
-      Portfolio Intelligence reads the source systems daily.
-      <span>The cockpit is about yesterday, not about last month.</span>
-    </p>
-
-    <div class="hero-proof proof-strip reveal" style="--d:120ms">
-      <p class="claim">
-        Age of the numbers in front of the board:
-        <span class="from">about six weeks</span>
-        <span class="to"><span class="to-arrow" aria-hidden="true">&rarr;</span> about one day</span>
-      </p>
-      <p class="claim-label">Live from the systems themselves. Not text boxes retyped from last month's deck.</p>
-    </div>
-
-    <p class="conn-note conn-note--solo reveal" style="--d:180ms">
-      Connections are read-only and agreed company by company.
-    </p>
-  </div>
-</section>
-
 <!-- ============================ MOCKUP ============================ -->
 <section class="section band-dark demo-band" id="demo">
   <div class="contour-bg" aria-hidden="true"></div>
@@ -356,9 +304,10 @@
       <p class="lede lede--wide">
         A working sketch of the cockpit for Alderhorn Capital Partners, an invented mid-market fund
         with eight invented portfolio companies. Select a company, switch the range, and click any
-        figure marked with a dot to see where it came from.
+        figure marked with a dot to see where it came from, right through to the document page or
+        the ledger line itself.
       </p>
-      <p class="demo-hint"><i class="dot" aria-hidden="true"></i> Click the dotted figures and the chart bars</p>
+      <p class="demo-hint"><i class="dot" aria-hidden="true"></i> Click the dotted figures and any point on the chart</p>
     </div>
 
     <div class="app-frame reveal">
@@ -377,7 +326,7 @@
 
         <div class="app-sources">
           <i class="live" aria-hidden="true"></i>
-          <span>23 sources connected &middot; ERP, CRM, bank feeds, transcripts &middot; last sync 06:40</span>
+          <span>23 sources connected &middot; ERP, CRM, bank feeds, transcripts &middot; last sync 5 minutes ago</span>
         </div>
 
         <div class="app-body">
@@ -469,6 +418,16 @@
                 <span class="meta">7 total</span>
               </div>
               <ul class="signal-list">
+                <li class="s-fwd">
+                  <span class="s-co">Lumenpath Software <span class="s-tag">Forward look</span></span>
+                  <span class="s-text">New client signed Friday, EUR 1.2m ARR. Not yet in the June numbers, and it lifts the FY forecast by 1.4%.</span>
+                  <span class="s-src">Salesforce, closed-won 26 July, synced 5 minutes ago</span>
+                </li>
+                <li class="s-fwd">
+                  <span class="s-co">Fenwick Coatings <span class="s-tag">Forward look</span></span>
+                  <span class="s-text">The largest contract, EUR 3.4m a year, moved to renewal at risk this morning. It runs out on 30 September.</span>
+                  <span class="s-src">HubSpot, stage change 29 July 07:05, synced 4 minutes ago</span>
+                </li>
                 <li>
                   <span class="s-co">Tarnwood Logistics</span>
                   <span class="s-text">Fuel surcharge recovery fell to 61% of the cost increase in June, the third consecutive monthly decline.</span>
@@ -545,7 +504,26 @@
               <span><i class="rev" aria-hidden="true"></i> Revenue</span>
               <span><i class="miss" aria-hidden="true"></i> Below budget</span>
               <span><i class="bud" aria-hidden="true"></i> Budget</span>
-              <span class="muted" id="chartRangeLabel">Last 6 months, &euro;m</span>
+              <span><i class="fc" aria-hidden="true"></i> Forecast</span>
+              <span class="muted" id="chartRangeLabel">Last 6 months plus 3 forecast, &euro;m</span>
+            </div>
+
+            <div class="briefing" id="briefing" hidden>
+              <div class="br-head">
+                <span class="br-title">60-second board briefing</span>
+                <span class="br-sub">for the drive over</span>
+              </div>
+              <div class="br-player">
+                <button type="button" class="br-play" id="brPlay" aria-label="Play the 60 second board briefing">
+                  <svg class="br-ico br-ico--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.4v13.2L19 12z" fill="currentColor"/></svg>
+                  <svg class="br-ico br-ico--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z" fill="currentColor"/></svg>
+                </button>
+                <div class="br-bar" id="brBar" role="progressbar" aria-label="Briefing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <span class="br-fill" id="brFill"></span>
+                </div>
+                <span class="br-time" id="brTime">1:00</span>
+              </div>
+              <audio id="brAudio" preload="metadata"></audio>
             </div>
 
             <div class="challenger">
@@ -563,6 +541,8 @@
           </section>
 
           <div class="ask-block" id="askBlock">
+            <h3 class="ask-head">Ask the knowledge base</h3>
+
             <div class="ask-bar">
               <span aria-hidden="true">&#9906;</span>
               <span id="askText">Ask across the portfolio: which companies are behind on working capital?</span>
@@ -589,6 +569,62 @@
     <p class="demo-caption">
       Alderhorn Capital Partners and every company, figure and document here are fictional,
       generated for this demo. Any resemblance to an existing fund is unintended.
+    </p>
+  </div>
+</section>
+
+<!-- ============================ LIVE SOURCES ============================ -->
+<section class="section sources" id="sources">
+  <div class="contour-bg" aria-hidden="true"></div>
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow">Live sources</span>
+      <h2 class="h-lg">See what management sees, when they see it.</h2>
+      <p class="lede lede--wide">
+        The board pack is a summary, written weeks after the month it describes. Portfolio
+        Intelligence reads the underlying systems too, so a portfolio number drills down to the
+        ledger entry, the pipeline record or the bank line behind it.
+      </p>
+    </div>
+
+    <ol class="lag-strip reveal">
+      <li class="lag-step">
+        <span class="lag-n">01</span>
+        <span class="lag-when">30 June</span>
+        <span class="lag-what">The month closes.</span>
+      </li>
+      <li class="lag-step">
+        <span class="lag-n">02</span>
+        <span class="lag-when">Mid July</span>
+        <span class="lag-what">The pack lands.</span>
+      </li>
+      <li class="lag-step lag-step--late">
+        <span class="lag-n">03</span>
+        <span class="lag-when">Late July</span>
+        <span class="lag-what">The board reads numbers that are six weeks old.</span>
+      </li>
+    </ol>
+
+    <p class="lag-contrast reveal" style="--d:60ms">
+      Portfolio Intelligence reads the source systems continuously.
+      <span>The cockpit is about five minutes ago, not about last month.</span>
+    </p>
+
+    <p class="lag-live reveal" style="--d:90ms">
+      Live from the systems themselves. Not text boxes retyped from last month's deck.
+    </p>
+
+    <div class="hero-proof proof-strip reveal" style="--d:120ms">
+      <p class="claim">
+        Reading the monthly pack:
+        <span class="from">about 3 hours</span>
+        <span class="to"><span class="to-arrow" aria-hidden="true">&rarr;</span> about 15 minutes</span>
+      </p>
+      <p class="claim-label">The pack still gets read. It just stops being the only source.</p>
+    </div>
+
+    <p class="conn-note conn-note--solo reveal" style="--d:180ms">
+      Connections are read-only and agreed company by company.
     </p>
   </div>
 </section>
@@ -693,7 +729,7 @@
           <li class="flow-step">
             <span class="step-n">04</span>
             <h3>AI analysis</h3>
-            <p>Extraction, reconciliation and signal detection, with the source passage attached to every output.</p>
+            <p>Extraction, reconciliation and signal detection, on the model of your choice, with the source passage attached to every output.</p>
           </li>
           <li class="flow-step flow-step--terminal">
             <span class="step-n">05</span>
@@ -807,6 +843,16 @@
         <h3>Human review, with an audit trail</h3>
         <p>Every output can be read next to its source, and every correction is logged with who made it and when.</p>
       </article>
+
+      <article class="sec-tile reveal" style="--d:350ms">
+        <span class="sec-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 2l4 4-4 4"/><path d="M3 12V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 12v3a3 3 0 0 1-3 3H3"/>
+          </svg>
+        </span>
+        <h3>Model agnostic</h3>
+        <p>Runs on Anthropic, Google Gemini or OpenAI, on your own API keys. Swap the model and the cockpit stays as it is. Connectors and tools plug into the backend, so nothing locks you in.</p>
+      </article>
     </div>
 
     <p class="sec-footnote reveal">
@@ -841,8 +887,9 @@
         </p>
         <p>
           Portfolio Intelligence grew out of our work with private equity investment teams. The same
-          problem turned up in every fund: the reporting is all there, and there is no time to read
-          it. This is what we built in response, moving a fund from confusion to confidence.
+          problem turned up in every fund: the reporting is all there, it arrives weeks after the
+          fact, and there is no time to read it. This is what we built in response, moving a fund
+          from confusion to confidence.
         </p>
 
         <div class="stats" id="stats">
@@ -887,8 +934,8 @@
       <span class="footer-motto">Learn. Lead. Make.</span>
       <nav class="footer-links" aria-label="Footer">
         <a href="#what">What it does</a>
-        <a href="#sources">Live sources</a>
         <a href="#demo">See it in action</a>
+        <a href="#sources">Live sources</a>
         <a href="#how">How it works</a>
         <a href="#security">Security</a>
         <a href="https://calendly.com/hidde-waimakers/30min" target="_blank" rel="noopener">Schedule Free Call</a>
@@ -903,6 +950,22 @@
     </div>
   </div>
 </footer>
+
+<!-- ============================ KNOWLEDGE BASE VIEWER ============================ -->
+<div class="kb-overlay" id="kbOverlay" hidden>
+  <div class="kb-modal" id="kbModal" role="dialog" aria-modal="true" aria-labelledby="kbHead">
+    <div class="kb-head" id="kbHead">
+      <span class="kb-crumb">Knowledge base</span>
+      <span class="kb-sep" aria-hidden="true">&middot;</span>
+      <span class="kb-doc" id="kbDoc">Document</span>
+      <span class="kb-sep" aria-hidden="true">&middot;</span>
+      <span class="kb-page" id="kbPage">page 1</span>
+      <button type="button" class="kb-close" id="kbClose" aria-label="Close the document">&times;</button>
+    </div>
+    <div class="kb-body" id="kbBody" tabindex="0"></div>
+    <div class="kb-foot">Fictional document, generated for this demo.</div>
+  </div>
+</div>
 
 <script src="assets/js/main.js" defer></script>
 <script src="assets/vendor/react.production.min.js" defer></script>
