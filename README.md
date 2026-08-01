@@ -14,7 +14,7 @@ python3 -m http.server 8080
 
 ## Deploy
 
-Hosted on Vercel; also published via GitHub Pages from the `main` branch.
+Hosted on Vercel.
 
 ---
 
